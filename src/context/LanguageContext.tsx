@@ -295,6 +295,25 @@ const translations = {
       zoom: 'Zoom image',
       items: [
         {
+          title: 'Matapulpen - Creative Digital Agency & Web Production',
+          category: 'Creative Digital Agency & Web Development',
+          description: 'Official digital platform and interactive agency showcase engineered for Matapulpen. Combines modern high-performance web architecture, striking brand visuals, and an interactive case study showcase for notable brands (including Pointgo, Hwasamee, and MSI GE7). Crafted with contemporary dark aesthetics, precise typography, and immersive navigation highlighting the union of brand strategy, 3D motion visuals, and responsive digital web experiences.',
+          tags: ['Web Development', 'Branding & Identity', 'UI/UX Design', '3D & Motion', 'Responsive Web', 'Interactive Showcase'],
+          highlights: [
+            'Modern creative agency web architecture with sleek dark aesthetics and fluid visual interactions',
+            'Curated interactive case study gallery showcasing brand identity, 3D product visuals, ad campaigns, and digital platforms',
+            'Comprehensive multi-service showcase (Branding, 3D Visuals, Social Ads, Modern Websites) optimized across all screen sizes'
+          ],
+          link: 'https://matapulpen.com/',
+          thumbnail: '/projects/matapulpen-1.png',
+          images: [
+            '/projects/matapulpen-1.png',
+            '/projects/matapulpen-2.png',
+            '/projects/matapulpen-3.png',
+            '/projects/matapulpen-4.png'
+          ]
+        },
+        {
           title: 'Canalize.asia Online Apparel Store',
           category: 'E-commerce Platform',
           description: 'A premium streetwear online storefront built on Shopify. Designed custom Liquid templates, responsive shopping catalog, payment gateway configuration, and seamless mobile commerce experience.',
@@ -731,6 +750,25 @@ const translations = {
       viewlive: 'Buka Website Langsung',
       zoom: 'Perbesar gambar',
       items: [
+        {
+          title: 'Matapulpen - Agensi Kreatif Digital & Produksi Website',
+          category: 'Agensi Kreatif Digital & Web Development',
+          description: 'Platform web profil resmi dan etalase agensi kreatif digital mutakhir untuk Matapulpen. Menggabungkan arsitektur web modern berkinerja tinggi, visual branding dinamis, dan eksplorasi interaktif portofolio studi kasus brand ternama (seperti Pointgo, Hwasamee, dan MSI GE7). Dirancang dengan estetika visual gelap kontemporer, tipografi presisi, dan navigasi imersif yang menyoroti perpaduan kuat antara strategi branding, 3D motion, dan rekayasa website responsif.',
+          tags: ['Web Development', 'Branding & Identity', 'UI/UX Design', '3D & Motion', 'Responsive Web', 'Interactive Showcase'],
+          highlights: [
+            'Arsitektur web kreatif berestetika modern dengan navigasi interaktif dan transisi visual mulus',
+            'Etalase studi kasus interaktif untuk showcase branding identity, 3D render, kampanye digital, dan web flagship',
+            'Alur navigasi layanan holistik (Branding, 3D Visuals, Social Media & Ads, Website) yang responsif di semua perangkat'
+          ],
+          link: 'https://matapulpen.com/',
+          thumbnail: '/projects/matapulpen-1.png',
+          images: [
+            '/projects/matapulpen-1.png',
+            '/projects/matapulpen-2.png',
+            '/projects/matapulpen-3.png',
+            '/projects/matapulpen-4.png'
+          ]
+        },
         {
           title: 'Toko Online Busana Canalize.asia',
           category: 'Platform E-commerce',

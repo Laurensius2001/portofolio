@@ -5,12 +5,12 @@ import { ArrowUpRight, X, ChevronLeft, ChevronRight, ExternalLink, Sparkles } fr
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export default function Projects() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const projectsData = (t<ProjectItem[]>('projects.items')) || [];
 
-  // All 6 featured projects in the infinite loop: Canalize, Srimart, Chata, Sodong, ZTech, Jatiroke
-  const items = projectsData.slice(0, 6) || [];
-  const N = items.length; // 6
+  // All featured projects in the infinite loop: Matapulpen, Canalize, Srimart, ZTech, Chata, Sodong, Jatiroke
+  const items = projectsData || [];
+  const N = items.length;
 
 
   // Triplicate the cards array for seamless infinite looping in both forward & backward directions
@@ -210,23 +210,48 @@ export default function Projects() {
   // Format clean punchy display title & category matching reference mockup aesthetic
   const getCardDisplayMeta = (project: ProjectItem) => {
     const title = project.title;
+    const isEn = language === 'en';
+    if (title.toLowerCase().includes('matapulpen')) {
+      return { 
+        displayTitle: 'MATAPULPEN', 
+        displayCategory: isEn ? 'Creative Agency & Web' : 'Agensi Kreatif & Web' 
+      };
+    }
     if (title.includes('Canalize')) {
-      return { displayTitle: 'CANALIZE.ASIA', displayCategory: 'Platform E-Commerce' };
+      return { 
+        displayTitle: 'CANALIZE.ASIA', 
+        displayCategory: isEn ? 'E-Commerce Platform' : 'Platform E-Commerce' 
+      };
     }
     if (title.includes('SRIMART')) {
-      return { displayTitle: 'SRIMART GROSIR', displayCategory: 'Sistem B2B & Apriori' };
+      return { 
+        displayTitle: 'SRIMART GROSIR', 
+        displayCategory: isEn ? 'B2B & Apriori System' : 'Sistem B2B & Apriori' 
+      };
     }
     if (title.includes('Chata')) {
-      return { displayTitle: 'CHATA NAIL ART', displayCategory: 'Engine Reservasi Salon' };
+      return { 
+        displayTitle: 'CHATA NAIL ART', 
+        displayCategory: isEn ? 'Salon Booking Engine' : 'Engine Reservasi Salon' 
+      };
     }
     if (title.includes('Sodong')) {
-      return { displayTitle: 'BTS SODONG NET', displayCategory: 'Manajemen ISP & POS' };
+      return { 
+        displayTitle: 'BTS SODONG NET', 
+        displayCategory: isEn ? 'ISP Management & POS' : 'Manajemen ISP & POS' 
+      };
     }
     if (title.includes('ZTECH') || title.includes('ZTech') || title.includes('7 SOL')) {
-      return { displayTitle: 'PT - ZTECH', displayCategory: 'Inovasi Energi 7 SOL' };
+      return { 
+        displayTitle: 'PT - ZTECH', 
+        displayCategory: isEn ? '7 SOL Green Energy' : 'Inovasi Energi 7 SOL' 
+      };
     }
     if (title.includes('Jatiroke')) {
-      return { displayTitle: 'DESA JATIROKE', displayCategory: 'Sistem Informasi Publik' };
+      return { 
+        displayTitle: 'DESA JATIROKE', 
+        displayCategory: isEn ? 'Public Info System' : 'Sistem Informasi Publik' 
+      };
     }
     return {
       displayTitle: title.split(' - ')[0].replace(/\(.*?\)/g, '').trim().toUpperCase(),
