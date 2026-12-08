@@ -305,12 +305,16 @@ const translations = {
             'Comprehensive multi-service showcase (Branding, 3D Visuals, Social Ads, Modern Websites) optimized across all screen sizes'
           ],
           link: 'https://matapulpen.com/',
-          thumbnail: '/projects/matapulpen-1.png',
+          thumbnail: '/MATAPULPEN/1.png',
           images: [
-            '/projects/matapulpen-1.png',
-            '/projects/matapulpen-2.png',
-            '/projects/matapulpen-3.png',
-            '/projects/matapulpen-4.png'
+            '/MATAPULPEN/1.png',
+            '/MATAPULPEN/2.png',
+            '/MATAPULPEN/3.png',
+            '/MATAPULPEN/4.png',
+            '/MATAPULPEN/5.png',
+            '/MATAPULPEN/6.png',
+            '/MATAPULPEN/7.png',
+            '/MATAPULPEN/8.png'
           ]
         },
         {
@@ -361,10 +365,9 @@ const translations = {
             'Integrated fast quotation engine connected directly to WhatsApp sales channels'
           ],
           link: null,
-          thumbnail: '/projects/ztech-1.png',
+          thumbnail: '/ZTCH/ztech-7sol.png',
           images: [
-            '/projects/ztech-1.png',
-            '/projects/ztech-2.png',
+            '/ZTCH/ztech-7sol.png'
           ]
         },
         {
@@ -761,12 +764,16 @@ const translations = {
             'Alur navigasi layanan holistik (Branding, 3D Visuals, Social Media & Ads, Website) yang responsif di semua perangkat'
           ],
           link: 'https://matapulpen.com/',
-          thumbnail: '/projects/matapulpen-1.png',
+          thumbnail: '/MATAPULPEN/1.png',
           images: [
-            '/projects/matapulpen-1.png',
-            '/projects/matapulpen-2.png',
-            '/projects/matapulpen-3.png',
-            '/projects/matapulpen-4.png'
+            '/MATAPULPEN/1.png',
+            '/MATAPULPEN/2.png',
+            '/MATAPULPEN/3.png',
+            '/MATAPULPEN/4.png',
+            '/MATAPULPEN/5.png',
+            '/MATAPULPEN/6.png',
+            '/MATAPULPEN/7.png',
+            '/MATAPULPEN/8.png'
           ]
         },
         {
@@ -818,10 +825,9 @@ const translations = {
             'Formulir pemesanan cepat dan alur konsultasi 1-klik langsung ke WhatsApp tim representatif'
           ],
           link: null,
-          thumbnail: '/projects/ztech-1.png',
+          thumbnail: '/ZTCH/ztech-7sol.png',
           images: [
-            '/projects/ztech-1.png',
-            '/projects/ztech-2.png'
+            '/ZTCH/ztech-7sol.png'
           ]
         },
         {
