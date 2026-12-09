@@ -64,7 +64,7 @@ export default function Preloader({ onFinish }: { onFinish?: () => void }) {
           <span className="block font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-muted mb-2 sm:mb-3">
             {PROFILE_INFO.tagline.id}
           </span>
-          <h1 className="font-editorial text-[15vw] sm:text-[10.5vw] lg:text-[9vw] leading-[0.86] tracking-[-0.03em] text-cobalt">
+          <h1 className="font-display font-extrabold text-[12.5vw] sm:text-[9vw] lg:text-[7.2vw] leading-[0.9] tracking-[-0.04em] uppercase text-ink">
             LORENS
             <br />
             ADONARA

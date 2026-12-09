@@ -126,7 +126,7 @@ function getDesktopCardStyle(offset: number): CSSProperties {
 function getMobileCardStyle(offset: number): CSSProperties {
   if (offset === 0) {
     return {
-      transform: 'translate3d(0px, 0px, 0px) rotateZ(-1deg) scale(1)',
+      transform: 'translate3d(0px, 0px, 0px) rotateZ(-1.2deg) scale(1)',
       zIndex: 30,
       opacity: 1,
       pointerEvents: 'auto'
@@ -135,15 +135,15 @@ function getMobileCardStyle(offset: number): CSSProperties {
   if (offset < 0) {
     const depth = Math.abs(offset);
     return {
-      transform: `translate3d(${35 + (depth - 1) * 5}vw, ${-41 - (depth - 1) * 3}vh, ${-depth * 60}px) rotateZ(${6 + (depth - 1) * 4}deg) scale(${0.74 - (depth - 1) * 0.06})`,
+      transform: `translate3d(${34 + (depth - 1) * 6}vw, ${-35 - (depth - 1) * 4}vh, ${-depth * 70}px) rotateZ(${6 + (depth - 1) * 4}deg) scale(${0.68 - (depth - 1) * 0.06})`,
       zIndex: 22 - depth * 2,
-      opacity: depth >= 3 ? 0 : 0.92 - (depth - 1) * 0.25,
+      opacity: depth >= 3 ? 0 : 0.94 - (depth - 1) * 0.25,
       pointerEvents: depth >= 3 ? 'none' : 'auto'
     };
   }
   const depth = offset;
   return {
-    transform: `translate3d(${-36 - (depth - 1) * 5}vw, ${49 + (depth - 1) * 3}vh, ${-depth * 60}px) rotateZ(${-7 - (depth - 1) * 4}deg) scale(${0.74 - (depth - 1) * 0.06})`,
+    transform: `translate3d(${-46 - (depth - 1) * 6}vw, ${56 + (depth - 1) * 4}vh, ${-depth * 70}px) rotateZ(${-10 - (depth - 1) * 4}deg) scale(${0.64 - (depth - 1) * 0.06})`,
     zIndex: 22 - depth * 2,
     opacity: depth >= 3 ? 0 : 0.92 - (depth - 1) * 0.25,
     pointerEvents: depth >= 3 ? 'none' : 'auto'
@@ -269,6 +269,8 @@ export default function SpatialWorkView({
 
   const digitAnimClass =
     scrollDir >= 0 ? 'animate-digit-up' : 'animate-digit-down';
+  const cardSwayClass =
+    scrollDir >= 0 ? 'animate-card-sway-next' : 'animate-card-sway-prev';
 
   return (
     <section
@@ -304,7 +306,10 @@ export default function SpatialWorkView({
               className="spatial-card absolute w-[380px] xl:w-[480px] 2xl:w-[560px] flex items-center justify-center cursor-pointer group"
               style={getDesktopCardStyle(offset)}
             >
-              <div className="relative overflow-hidden">
+              <div
+                key={isActive ? `desk-sway-${activeCategory}-${virtualIdx}` : undefined}
+                className={`relative overflow-hidden ${isActive ? cardSwayClass : ''}`}
+              >
                 <ProjectCardMedia
                   project={proj}
                   isActive={isActive}
@@ -521,9 +526,13 @@ export default function SpatialWorkView({
         {/* Background Edge-Peeking + Center Floating Cards */}
         <div className="fixed inset-0 pointer-events-none flex items-center justify-center spatial-stage z-10">
           <div
-            className="relative w-full flex items-center justify-center transition-transform duration-150 ease-out"
+            className="relative w-full flex items-center justify-center spatial-stage transition-transform duration-200 ease-out"
             style={{
-              transform: `translate3d(${dragDelta.x}px, ${dragDelta.y - 48}px, 0)`
+              transform: `translate3d(${dragDelta.x}px, ${dragDelta.y - 68}px, 0) rotateZ(${(
+                dragDelta.x * 0.14 - dragDelta.y * 0.06
+              ).toFixed(2)}deg) rotateY(${(dragDelta.x * 0.28).toFixed(2)}deg) rotateX(${(
+                -dragDelta.y * 0.22
+              ).toFixed(2)}deg)`
             }}
           >
             {mobileSlots.map((slotIdx) => {
@@ -546,7 +555,12 @@ export default function SpatialWorkView({
                   className="spatial-card absolute w-[66%] sm:w-[340px] max-w-[290px] sm:max-w-[360px] flex items-center justify-center cursor-pointer group pointer-events-auto"
                   style={getMobileCardStyle(offset)}
                 >
-                  <div className="relative overflow-hidden shadow-[0_24px_55px_-18px_rgba(20,20,19,0.28)]">
+                  <div
+                    key={isActive ? `mob-sway-${activeCategory}-${virtualIdx}` : undefined}
+                    className={`relative overflow-hidden shadow-[0_24px_55px_-18px_rgba(20,20,19,0.28)] ${
+                      isActive ? cardSwayClass : ''
+                    }`}
+                  >
                     <ProjectCardMedia
                       project={proj}
                       isActive={isActive}
@@ -615,7 +629,7 @@ export default function SpatialWorkView({
         </div>
 
         {/* Lower-Center Active Project Info + Color Swatches */}
-        <div className="relative z-30 mt-auto pt-44 sm:pt-52 pb-2 flex flex-col items-center text-center space-y-5 pointer-events-none">
+        <div className="relative z-30 mt-auto pt-44 sm:pt-52 pb-7 flex flex-col items-center text-center space-y-4 pointer-events-none">
           <div
             key={`mob-meta-${activeCategory}-${active.id}`}
             className="space-y-1.5 pointer-events-auto"
@@ -637,7 +651,7 @@ export default function SpatialWorkView({
             </h2>
             <div className="w-3.5 h-[1px] bg-ink/35 mx-auto my-2" />
             <p
-              className="animate-meta-in text-[11px] sm:text-xs leading-[1.45] text-ink/80 max-w-[270px] mx-auto line-clamp-3"
+              className="animate-meta-in text-[11px] sm:text-xs leading-[1.45] text-ink/80 max-w-[255px] mx-auto line-clamp-3"
               style={{ animationDelay: '80ms' }}
             >
               {active.shortDesc[language]}

@@ -286,3 +286,35 @@
   opacity: 0;
   animation: smokePuffBillow 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+@keyframes cardSwayNext {
+  0% {
+    transform: rotate(-3.2deg) scale(0.95);
+  }
+  55% {
+    transform: rotate(1.6deg) scale(1.015);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes cardSwayPrev {
+  0% {
+    transform: rotate(3.2deg) scale(0.95);
+  }
+  55% {
+    transform: rotate(-1.6deg) scale(1.015);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.animate-card-sway-next {
+  animation: cardSwayNext 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-card-sway-prev {
+  animation: cardSwayPrev 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
