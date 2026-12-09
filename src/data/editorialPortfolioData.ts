@@ -891,13 +891,115 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
       }
     ]
   },
+  {
+    id: 'desa-sukamulya',
+    index: '08',
+    categoryId: 'corporate-landing',
+    category: { id: 'Corporate & Landing Page', en: 'Corporate & Landing Page' },
+    title: 'DESA SUKAMULYA',
+    shortDesc: {
+      id: 'Portal resmi informasi desa wisata & agrikultur dengan layanan administrasi warga, berita, dan peta wilayah interaktif.',
+      en: 'Official village tourism and agriculture portal featuring digital citizen services, news agenda, and interactive territorial mapping.'
+    },
+    about: {
+      id: 'Portal digital resmi Pemerintah Desa Sukamulya, Kabupaten Subang. Menghadirkan profil sejarah desa, etalase potensi ekowisata & pertanian, struktur pemerintahan, portal berita & agenda warga, simulasi layanan administrasi publik, galeri visual, serta peta wilayah interaktif.',
+      en: 'Official public web portal for Desa Sukamulya, Subang Regency. Combines village history storytelling, eco-tourism and agriculture showcases, governance hierarchy, filtered news & agenda, digital citizen service simulations, a visual gallery, and interactive OpenStreetMap territorial mapping.'
+    },
+    client: 'Pemerintah Desa Sukamulya',
+    role: { id: 'Web & UI Developer', en: 'Web & UI Developer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Portal Pemerintahan & Wisata Desa',
+        'Simulasi Layanan Administrasi Publik',
+        'Berita, Agenda & Galeri Filter',
+        'Integrasi Peta Wilayah Interaktif'
+      ],
+      en: [
+        'Village Governance & Tourism Portal',
+        'Digital Public Service Flows',
+        'Filtered News, Agenda & Gallery',
+        'Interactive OpenStreetMap Integration'
+      ]
+    },
+    accentColor: '#143326',
+    swatches: ['#143326', '#C99B3B', '#F5F2EB'],
+    cover: '/desa/desa (1).png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/desa/desa (1).png',
+        label: {
+          id: '01 — Hero Portal Desa & Sekilas Wilayah',
+          en: '01 — Village Portal Hero & Territory Overview'
+        }
+      },
+      {
+        type: 'image',
+        src: '/desa/desa (2).png',
+        label: {
+          id: '02 — Profil & Sejarah Desa',
+          en: '02 — Village Profile & Heritage History'
+        }
+      },
+      {
+        type: 'image',
+        src: '/desa/desa (3).png',
+        label: {
+          id: '03 — Potensi Wisata & Produk Lokal',
+          en: '03 — Local Tourism & Agriculture Showcase'
+        }
+      },
+      {
+        type: 'image',
+        src: '/desa/desa (4).png',
+        label: {
+          id: '04 — Perangkat & Struktur Pemerintahan',
+          en: '04 — Village Officials & Governance Structure'
+        }
+      },
+      {
+        type: 'image',
+        src: '/desa/desa (5).png',
+        label: {
+          id: '05 — Berita, Pengumuman & Agenda Desa',
+          en: '05 — News, Announcements & Community Agenda'
+        }
+      },
+      {
+        type: 'image',
+        src: '/desa/desa (6).png',
+        label: {
+          id: '06 — Layanan Publik & Aspirasi Warga',
+          en: '06 — Digital Citizen Services & Aspirations'
+        }
+      },
+      {
+        type: 'image',
+        src: '/desa/desa (7).png',
+        label: {
+          id: '07 — Galeri Dokumentasi Visual',
+          en: '07 — Visual Life & Landscape Gallery'
+        }
+      },
+      {
+        type: 'image',
+        src: '/desa/desa (8).png',
+        label: {
+          id: '08 — Peta Lokasi & Footer Informasi',
+          en: '08 — Interactive Territorial Map & Footer'
+        }
+      }
+    ]
+  },
 
   // =========================================================
   // 03. SHOPIFY CUSTOM E-COMMERCE (SHOPIFY COMMERCE)
   // =========================================================
   {
     id: 'canalize-asia',
-    index: '08',
+    index: '09',
     categoryId: 'shopify-commerce',
     category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
     title: 'CANALIZE.ASIA',
@@ -971,7 +1073,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   // =========================================================
   {
     id: 'sirene-portfolio',
-    index: '09',
+    index: '10',
     categoryId: 'editorial-portfolio',
     category: { id: 'Editorial Portfolio Website', en: 'Editorial Portfolio Website' },
     title: 'SIRÈNE ARCHIVE',
@@ -1027,7 +1129,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   },
   {
     id: 'lorens-brutalist',
-    index: '10',
+    index: '11',
     categoryId: 'editorial-portfolio',
     category: { id: 'Editorial Portfolio Website', en: 'Editorial Portfolio Website' },
     title: 'LORENS BRUTALIST',
