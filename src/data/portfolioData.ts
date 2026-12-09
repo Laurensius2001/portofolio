@@ -111,12 +111,15 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
           'Comprehensive Studio Admin Dashboard with daily calendar monitoring, revenue tracking & catalog management'
         ],
         link: null,
+        video: '/NailArt/nailart-demo.mp4',
         images: [
-          '/projects/chata-landing.png',
-          '/projects/chata-1.png',
-          '/projects/chata-2.png',
-          '/projects/chata-3.png',
-          '/projects/chata-4.png'
+          '/NailArt/nailart-1.png',
+          '/NailArt/nailart-2.png',
+          '/NailArt/nailart-3.png',
+          '/NailArt/nailart-4.png',
+          '/NailArt/nailart-5.png',
+          '/NailArt/nailart-6.png',
+          '/NailArt/nailart-7.png'
         ]
       },
       {

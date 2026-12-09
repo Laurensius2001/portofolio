@@ -8,6 +8,7 @@ import {
   Check,
   Maximize2,
   Play,
+  Square,
   X
 } from 'lucide-react';
 import {
@@ -23,6 +24,8 @@ interface CategoryPageProps {
   onSelectCategory: (slug: string) => void;
   onOpenIndex: () => void;
   onOpenContact: () => void;
+  isAutoDemo?: boolean;
+  onToggleAutoDemo?: () => void;
 }
 
 function ProjectGalleryCard({
@@ -60,7 +63,10 @@ function ProjectGalleryCard({
 
   return (
     <>
-      <article className="bg-[#F1EFE8] text-[#101010] border-2 border-[#101010] poster-shadow">
+      <article
+        data-demo-project={project.id}
+        className="bg-[#F1EFE8] text-[#101010] border-2 border-[#101010] poster-shadow"
+      >
         {/* Top Project Dossier Strip */}
         <div className="bg-[#101010] text-[#F1EFE8] px-6 sm:px-9 py-4 flex flex-wrap items-center justify-between gap-4 border-b-[1.5px] border-[#101010]">
           <div className="flex items-center gap-4 font-code text-xs font-bold uppercase tracking-wider">
@@ -258,6 +264,7 @@ function ProjectGalleryCard({
                   <button
                     key={`${media.type}-${media.src}`}
                     type="button"
+                    data-demo-thumb={`${project.id}-${idx}`}
                     onClick={() => {
                       setActiveImg(idx);
                       setScrollMode(false);
@@ -399,7 +406,9 @@ export default function CategoryPage({
   onBackHome,
   onSelectCategory,
   onOpenIndex,
-  onOpenContact
+  onOpenContact,
+  isAutoDemo = false,
+  onToggleAutoDemo
 }: CategoryPageProps) {
   return (
     <div className="min-h-screen brutalist-grain-bg text-[#F1EFE8] pb-20">
@@ -408,6 +417,7 @@ export default function CategoryPage({
         <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
           <button
             type="button"
+            data-demo-back
             onClick={onBackHome}
             className="inline-flex items-center gap-2.5 px-3.5 py-2 border border-white/25 hover:border-[#FF4B0B] hover:bg-[#FF4B0B] text-[#F1EFE8] hover:text-[#101010] font-code font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
           >
@@ -423,20 +433,46 @@ export default function CategoryPage({
             {DEVELOPER_INFO.name}
           </button>
 
-          <button
-            type="button"
-            onClick={onOpenIndex}
-            aria-label="Open Navigation Index"
-            className="group inline-flex items-center gap-3 px-3 py-1.5 border border-white/25 hover:border-[#FF4B0B] hover:bg-[#FF4B0B] text-[#F1EFE8] hover:text-[#101010] transition-colors cursor-pointer"
-          >
-            <span className="font-code font-bold text-[11px] tracking-[0.2em] uppercase">
-              INDEX
-            </span>
-            <span className="flex flex-col justify-center items-end gap-[4px] w-5">
-              <span className="block h-[1.5px] w-full bg-current" />
-              <span className="block h-[1.5px] w-3.5 bg-current group-hover:w-full transition-all" />
-            </span>
-          </button>
+          <div className="flex items-center gap-2">
+            {onToggleAutoDemo && (
+              <button
+                type="button"
+                onClick={onToggleAutoDemo}
+                className={`inline-flex items-center gap-2 px-3 py-1.5 border font-code font-bold text-[11px] tracking-[0.14em] uppercase transition-colors cursor-pointer ${
+                  isAutoDemo
+                    ? 'border-[#FF4B0B] bg-[#FF4B0B] text-[#101010]'
+                    : 'border-white/25 text-[#F1EFE8] hover:border-[#FF4B0B] hover:bg-[#FF4B0B] hover:text-[#101010]'
+                }`}
+              >
+                {isAutoDemo ? (
+                  <>
+                    <Square className="w-3 h-3 fill-current" />
+                    <span>STOP</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3 h-3 fill-current" />
+                    <span className="hidden sm:inline">AUTO SCROLL</span>
+                  </>
+                )}
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={onOpenIndex}
+              aria-label="Open Navigation Index"
+              className="group inline-flex items-center gap-3 px-3 py-1.5 border border-white/25 hover:border-[#FF4B0B] hover:bg-[#FF4B0B] text-[#F1EFE8] hover:text-[#101010] transition-colors cursor-pointer"
+            >
+              <span className="font-code font-bold text-[11px] tracking-[0.2em] uppercase">
+                INDEX
+              </span>
+              <span className="flex flex-col justify-center items-end gap-[4px] w-5">
+                <span className="block h-[1.5px] w-full bg-current" />
+                <span className="block h-[1.5px] w-3.5 bg-current group-hover:w-full transition-all" />
+              </span>
+            </button>
+          </div>
         </div>
       </header>
 
