@@ -356,12 +356,548 @@ export const UI_COPY = {
 } as const;
 
 export const EDITORIAL_PROJECTS: EditorialProject[] = [
+  {
+    id: 'devora-archive',
+    index: '01',
+    categoryId: 'shopify-commerce',
+    category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
+    title: 'DÉVORA.ARCHIVE',
+    shortDesc: {
+      id: 'Storefront brutalist monokrom kustom bergaya Shopify dengan katalog filter arsip, laci tas belanja, checkout multi-metode, dan Cult.Journal.',
+      en: 'Custom monochrome brutalist Shopify-style storefront featuring archive filters, slide-over shopping bag, multi-method checkout, and Cult.Journal.'
+    },
+    about: {
+      id: 'Platform e-commerce luxury technical outerwear & tailored monochrome untuk DÉVORA Studio (Drop 08). Mengusung grid brutalist Swiss kontras tinggi dengan etalase koleksi 8-item, halaman departemen butik, filter katalog multi-atribut, laci shopping bag live subtotal, simulasi checkout (Kartu, Virtual Account, QRIS & kode promo DEVORA10), lookbook Monolith Series.08, serta publikasi Cult.Journal.',
+      en: 'Luxury technical outerwear & monochrome tailoring storefront built for DÉVORA Studio (Drop 08). Features a high-contrast Swiss brutalist grid, 8-piece archive drop showcase, flagship departments, multi-attribute catalog filtering, live slide-over shopping bag drawer, Shopify-style checkout (Card, VA, QRIS & promo DEVORA10), Monolith Series.08 lookbook, and Cult.Journal.'
+    },
+    client: 'DÉVORA Studio',
+    role: { id: 'Custom Shopify & E-Commerce Developer', en: 'Custom Shopify & E-Commerce Developer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Storefront Monokrom Brutalist Kustom',
+        'Laci Shopping Bag & Checkout Ala Shopify',
+        'Katalog Departemen & Filter Multi-Atribut',
+        'Lookbook Series.08 & Publikasi Cult.Journal'
+      ],
+      en: [
+        'Custom Brutalist Monochrome Storefront',
+        'Shopify-Style Bag Drawer & Checkout Flow',
+        'Flagship Departments & Multi-Filter Catalog',
+        'Monolith Series.08 Lookbook & Cult.Journal'
+      ]
+    },
+    accentColor: '#141413',
+    swatches: ['#141413', '#F5F5F4', '#737373'],
+    cover: '/e-commers2/1.png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/e-commers2/1.png',
+        label: {
+          id: '01 — Hero Storefront DÉVORA.ARCHIVE & Koleksi Drop 08',
+          en: '01 — DÉVORA.ARCHIVE Storefront Hero & Drop 08 Lineup'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/2.png',
+        label: {
+          id: '02 — Beranda Lengkap, Kampanye Armor & Selected Reading',
+          en: '02 — Full Storefront Home, Armor Campaign & Selected Reading'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/3.png',
+        label: {
+          id: '03 — Detail Produk Apex Shroud Jacket & Siluet Pelengkap',
+          en: '03 — Apex Shroud Jacket Detail & Complementary Silhouettes'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/4.png',
+        label: {
+          id: '04 — Laci Shopping Bag Slide-Over & Subtotal Real-Time',
+          en: '04 — Slide-Over Shopping Bag Drawer & Live Subtotal'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/5.png',
+        label: {
+          id: '05 — Simulasi Checkout Lengkap (Kartu, VA, QRIS & Promo)',
+          en: '05 — Shopify-Style Checkout Simulation (Card, VA, QRIS & Promo)'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/6.png',
+        label: {
+          id: '06 — Halaman Flagship Store & Indeks 4 Departemen',
+          en: '06 — Flagship Store & 4-Department Index'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/7.png',
+        label: {
+          id: '07 — Katalog Lengkap Products & Filter Multi-Kriteria',
+          en: '07 — Complete Products Catalogue & Multi-Criteria Filters'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/8.png',
+        label: {
+          id: '08 — Lookbook Koleksi Monolith Series.08',
+          en: '08 — Monolith Series.08 Collection Lookbook'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/9.png',
+        label: {
+          id: '09 — Publikasi Editorial Cult.Journal',
+          en: '09 — Cult.Journal Editorial Dispatches'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/10.png',
+        label: {
+          id: '10 — Manifesto Studio & Informasi Butik Jakarta',
+          en: '10 — Vision Manifesto & Jakarta Flagship Studio'
+        }
+      }
+    ]
+  },
+  {
+    id: 'roast-ritual',
+    index: '02',
+    categoryId: 'corporate-landing',
+    category: { id: 'Corporate & Landing Page', en: 'Corporate & Landing Page' },
+    title: 'ROAST RITUAL',
+    shortDesc: {
+      id: 'Landing page editorial specialty coffee roastery & slow bar dengan filter menu interaktif, jurnal kopi, dan peta lokasi.',
+      en: 'Editorial landing page for a specialty coffee roastery and slow bar with filterable menu, coffee journal, and interactive location map.'
+    },
+    about: {
+      id: 'Website profil dan etalase digital untuk Roast Ritual Specialty Coffee & Slow Bar. Mengusung arah visual editorial hangat dengan tipografi serif kontras, filter koleksi menu minuman (Signature, Espresso Bar, Cold & Tea), alur pesan dari bar, narasi roastery, galeri suasana ruang, jurnal kopi, serta integrasi peta lokasi OpenStreetMap.',
+      en: 'Brand website and digital showcase crafted for Roast Ritual Specialty Coffee & Slow Bar. Combines warm editorial typography, interactive drink collection filtering (Signatures, Espresso Bar, Cold & Tea), bar ordering flow, dark espresso sensory showcase, warm interior gallery, coffee journal articles, and interactive OpenStreetMap directions.'
+    },
+    client: 'Roast Ritual Roastery',
+    role: { id: 'Web & Editorial UI Developer', en: 'Web & Editorial UI Developer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Landing Page Roastery Editorial',
+        'Katalog & Filter Menu Interaktif',
+        'Galeri Atmosfer & Jurnal Kopi',
+        'Peta Lokasi & Auto-Scroll Tour'
+      ],
+      en: [
+        'Editorial Coffee Roastery Landing Page',
+        'Filterable Signature Drink Menu',
+        'Atmosphere Gallery & Coffee Journal',
+        'Interactive Map & Auto-Scroll Experience'
+      ]
+    },
+    accentColor: '#7C3F1D',
+    swatches: ['#231710', '#7C3F1D', '#F7F4EE'],
+    cover: '/CAFFE/1 (1).png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/CAFFE/1 (1).png',
+        label: {
+          id: '01 — Hero Roast Ritual & Visual Espresso',
+          en: '01 — Roast Ritual Hero & Espresso Craft Visual'
+        }
+      },
+      {
+        type: 'image',
+        src: '/CAFFE/1 (2).png',
+        label: {
+          id: '02 — Menu Signature & Filter Koleksi Minuman',
+          en: '02 — Signature Drinks & Interactive Menu Filter'
+        }
+      },
+      {
+        type: 'image',
+        src: '/CAFFE/1 (4).png',
+        label: {
+          id: '03 — Kisah Roastery & Kolase Foto',
+          en: '03 — Roastery Story & Editorial Photo Collage'
+        }
+      },
+      {
+        type: 'image',
+        src: '/CAFFE/1 (5).png',
+        label: {
+          id: '04 — Pengalaman Seduh & Micro Roastery',
+          en: '04 — Sensory Brew & Micro Roastery Showcase'
+        }
+      },
+      {
+        type: 'image',
+        src: '/CAFFE/1 (6).png',
+        label: {
+          id: '05 — Galeri Atmosfer & Pencahayaan Hangat',
+          en: '05 — Visual Atmosphere & Warm Light Gallery'
+        }
+      },
+      {
+        type: 'image',
+        src: '/CAFFE/1 (7).png',
+        label: {
+          id: '06 — Jurnal Seduh & Refleksi Pengunjung',
+          en: '06 — Coffee Origin Journal & Guest Notes'
+        }
+      },
+      {
+        type: 'image',
+        src: '/CAFFE/1 (8).png',
+        label: {
+          id: '07 — Peta Kunjungan Roastery & Footer',
+          en: '07 — Roastery Map Location & Editorial Footer'
+        }
+      }
+    ]
+  },
+
+  // =========================================================
+  // 03. SHOPIFY CUSTOM E-COMMERCE (SHOPIFY COMMERCE)
+  // =========================================================
+  {
+    id: 'canalize-asia',
+    index: '03',
+    categoryId: 'shopify-commerce',
+    category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
+    title: 'CANALIZE.ASIA',
+    shortDesc: {
+      id: 'Toko online streetwear berbasis Shopify Liquid kustom dengan pengalaman belanja mobile dan pembayaran lokal.',
+      en: 'Custom Shopify Liquid streetwear storefront engineered with mobile-first merchandising and domestic Indonesian payments.'
+    },
+    about: {
+      id: 'Toko online streetwear kustom yang dibangun di atas Shopify. Merancang template Liquid kustom, navigasi lookbook & katalog responsif, laci keranjang belanja mobile yang cepat, dan integrasi metode pembayaran domestik Indonesia.',
+      en: 'A bespoke streetwear online storefront built on Shopify. Engineered custom Liquid templates, responsive lookbook & catalog filtering, streamlined mobile cart drawer, and integrated Indonesian payment methods.'
+    },
+    client: 'Canalize Apparel',
+    role: { id: 'Shopify Liquid Developer', en: 'Shopify Liquid Developer' },
+    launch: 'Mar 2025',
+    craft: {
+      id: [
+        'Template Kustom Shopify Liquid',
+        'UX Katalog & Keranjang Mobile-First',
+        'Integrasi Payment Gateway Indonesia',
+        'Merchandising Streetwear Editorial'
+      ],
+      en: [
+        'Custom Shopify Liquid Templates',
+        'Mobile-First Catalog & Cart UX',
+        'Indonesian Payment Gateway Setup',
+        'Editorial Streetwear Merchandising'
+      ]
+    },
+    accentColor: '#141413',
+    swatches: ['#141413', '#A3A3A3', '#FAFAFA'],
+    cover: '/projects/canalize-1.png',
+    liveUrl: 'https://canalize.asia',
+    frames: [
+      {
+        type: 'image',
+        src: '/projects/canalize-1.png',
+        label: {
+          id: '01 — Hero Storefront & Lookbook Streetwear',
+          en: '01 — Streetwear Storefront Hero & Lookbook'
+        }
+      },
+      {
+        type: 'image',
+        src: '/projects/canalize-2.png',
+        label: {
+          id: '02 — Grid Koleksi Busana Responsif',
+          en: '02 — Responsive Apparel Collection Grid'
+        }
+      },
+      {
+        type: 'image',
+        src: '/projects/canalize-3.png',
+        label: {
+          id: '03 — Detail Produk & Pilihan Ukuran',
+          en: '03 — Product Detail & Size Selection'
+        }
+      },
+      {
+        type: 'image',
+        src: '/projects/canalize-4.png',
+        label: {
+          id: '04 — Alur Checkout Mobile Cepat',
+          en: '04 — Streamlined Mobile Checkout Flow'
+        }
+      }
+    ]
+  },
+  {
+    id: 'outrage-studio',
+    index: '04',
+    categoryId: 'shopify-commerce',
+    category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
+    title: 'OUTRAGE',
+    shortDesc: {
+      id: 'Storefront luxury streetwear kustom bergaya editorial dengan filter katalog multi-atribut, halaman produk, lookbook, dan alur checkout ala Shopify.',
+      en: 'Editorial luxury streetwear storefront featuring multi-attribute catalog filtering, product pages, SS26 lookbook, and Shopify-style checkout flow.'
+    },
+    about: {
+      id: 'E-commerce streetwear mewah kustom untuk OUTRAGE Studio (SS26 Collection). Memadukan hero monokrom kontras tinggi, katalog produk dengan filter kategori, rentang harga, ukuran, dan warna, halaman detail varian interaktif, alur checkout multi-metode pembayaran (Kartu, Virtual Account, QRIS & kode promo), serta arsip editorial lookbook.',
+      en: 'A bespoke luxury streetwear e-commerce storefront crafted for OUTRAGE Studio (SS26 Collection). Features a monochrome editorial hero, multi-attribute product catalog filtering (category, price, size, color), rich variant product pages, Shopify-style checkout flow with promo codes, Card/VA/QRIS simulation, lookbook archive, and studio pages.'
+    },
+    client: 'OUTRAGE Studio',
+    role: { id: 'Custom E-Commerce & UI Developer', en: 'Custom E-Commerce & UI Developer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Storefront Editorial Luxury Streetwear',
+        'Filter Katalog Multi-Atribut & Varian Produk',
+        'Alur Checkout Kartu, VA & QRIS Ala Shopify',
+        'Arsip Lookbook SS26 & Layanan Klien'
+      ],
+      en: [
+        'Editorial Luxury Streetwear Storefront',
+        'Multi-Attribute Catalog Filter & Variants',
+        'Shopify-Style Card, VA & QRIS Checkout',
+        'SS26 Lookbook Archive & Client Service'
+      ]
+    },
+    accentColor: '#141413',
+    swatches: ['#141413', '#F4F2ED', '#7A7975'],
+    cover: '/e-comers/1.png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/e-comers/1.png',
+        label: {
+          id: '01 — Hero Storefront DEFINE OUTRAGE (SS26 Collection)',
+          en: '01 — DEFINE OUTRAGE Storefront Hero (SS26 Collection)'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-comers/2.png',
+        label: {
+          id: '02 — Katalog Semua Produk & Filter Multi-Atribut',
+          en: '02 — All Products Catalog & Multi-Attribute Filters'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-comers/3.png',
+        label: {
+          id: '03 — Halaman Detail Produk, Ukuran & Komposisi',
+          en: '03 — Product Detail, Sizing & Composition'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-comers/4.png',
+        label: {
+          id: '04 — Simulasi Checkout Ala Shopify & Metode Pembayaran',
+          en: '04 — Shopify-Style Checkout & Payment Simulation'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-comers/5.png',
+        label: {
+          id: '05 — Halaman Layanan Klien & Formulir Kontak',
+          en: '05 — Client Service & Studio Contact Inquiry'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-comers/6.png',
+        label: {
+          id: '06 — Arsip Editorial Lookbook Monokrom SS26',
+          en: '06 — Monochrome SS26 Editorial Lookbook Archive'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-comers/7.png',
+        label: {
+          id: '07 — Kisah Brand & Standar Produksi Terbatas',
+          en: '07 — Brand Philosophy & Limited-Run Craft'
+        }
+      }
+    ]
+  },
+
+  // =========================================================
+  // 04. EDITORIAL PORTFOLIO WEBSITE (TALENT & SHOWCASE)
+  // =========================================================
+  {
+    id: 'sirene-portfolio',
+    index: '05',
+    categoryId: 'editorial-portfolio',
+    category: { id: 'Editorial Portfolio Website', en: 'Editorial Portfolio Website' },
+    title: 'SIRÈNE ARCHIVE',
+    shortDesc: {
+      id: 'Portofolio model high-fashion dan comp card digital dengan fitur auto-scroll lookbook & grid editorial monokrom.',
+      en: 'High-fashion model portfolio and digital comp card featuring auto-scroll lookbooks and monochrome editorial grids.'
+    },
+    about: {
+      id: 'Portofolio talenta mewah untuk Elena Rostova (SIRÈNE). Dirancang layaknya monograf fesyen independen—memadukan fotografi potret monokrom kontras tinggi, garis grid struktural halus, mode pemutaran lookbook otomatis, dan alur booking langsung.',
+      en: 'A luxury talent portfolio engineered for Elena Rostova (SIRÈNE). Designed like an independent fashion monograph—pairing high-contrast monochrome portrait framing, delicate structural grid hairlines, interactive auto-scroll lookbook playback, and direct talent booking.'
+    },
+    client: 'Elena Rostova / SIRÈNE',
+    role: { id: 'Editorial Web & Motion UI', en: 'Editorial Web & Motion UI' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Arah Visual Editorial Monokrom',
+        'Pemutaran Lookbook Auto-Scroll',
+        'Arsitektur Comp Card Digital',
+        'Alur Booking Talenta Langsung'
+      ],
+      en: [
+        'Monochrome Editorial Art Direction',
+        'Auto-Scroll Lookbook Playback',
+        'Digital Comp Card Architecture',
+        'Direct Talent Booking Flow'
+      ]
+    },
+    accentColor: '#141413',
+    swatches: ['#141413', '#7A7975', '#EAE8E3'],
+    cover: '/PORTOFOLIO/sirene-elena-rostova.png',
+    video: '/PORTOFOLIO/sirene-elena-rostova.mp4',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'video',
+        src: '/PORTOFOLIO/sirene-elena-rostova.mp4',
+        poster: '/PORTOFOLIO/sirene-elena-rostova.png',
+        label: {
+          id: '01 — Demo Lookbook Auto-Scroll & Comp Card',
+          en: '01 — Auto-Scroll Editorial Lookbook & Comp Card Demo'
+        }
+      },
+      {
+        type: 'image',
+        src: '/PORTOFOLIO/sirene-elena-rostova.png',
+        label: {
+          id: '02 — Potret Hero & Spesifikasi Talenta',
+          en: '02 — Hero Portrait & Talent Specifications'
+        }
+      }
+    ]
+  },
+  {
+    id: 'lorens-brutalist',
+    index: '06',
+    categoryId: 'editorial-portfolio',
+    category: { id: 'Editorial Portfolio Website', en: 'Editorial Portfolio Website' },
+    title: 'LORENS BRUTALIST',
+    shortDesc: {
+      id: 'Portofolio developer Swiss Brutalist double-poster dengan kanvas grain taktil, indeks video hover, dan arsip kategori.',
+      en: 'Swiss Brutalist double-poster developer portfolio with tactile grain canvas, interactive hover video index, and category archives.'
+    },
+    about: {
+      id: 'Edisi portofolio Swiss Brutalist berkontras tinggi dengan poster ganda #FF4B0B yang saling bertumpuk, tipografi Space Grotesk & JetBrains Mono, preview video mengikuti kursor, halaman arsip kategori terpisah, serta tur rekaman otomatis.',
+      en: 'A high-contrast Swiss Brutalist portfolio edition crafted with overlapping #FF4B0B poster sheets, Space Grotesk & JetBrains Mono typography, cursor-following video previews, dedicated project category pages, and automated demo tour playback.'
+    },
+    client: 'Lorens Studio Edition',
+    role: { id: 'Desain & Rekayasa Full-Stack', en: 'Design & Full-Stack Engineering' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'UI Poster Ganda Swiss Brutalist',
+        'Indeks Video Mengikuti Kursor',
+        'Halaman Arsip Kategori Terpisah',
+        'Tur Auto-Scroll Terkoreografi'
+      ],
+      en: [
+        'Swiss Brutalist Double-Poster UI',
+        'Cursor-Following Video Index',
+        'Dedicated Category Archive Pages',
+        'Choreographed Auto-Scroll Tour'
+      ]
+    },
+    accentColor: '#FF4B0B',
+    swatches: ['#FF4B0B', '#101010', '#F1EFE8'],
+    cover: '/PORTOFOLIO/lorens-brutalist-2.png',
+    video: '/PORTOFOLIO/lorens-brutalist-demo.mp4',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'video',
+        src: '/PORTOFOLIO/lorens-brutalist-demo.mp4',
+        poster: '/PORTOFOLIO/lorens-brutalist-2.png',
+        label: {
+          id: '01 — Demo Interaktif Portofolio Swiss Brutalist',
+          en: '01 — Interactive Swiss Brutalist Portfolio Walkthrough'
+        }
+      },
+      {
+        type: 'image',
+        src: '/PORTOFOLIO/lorens-brutalist-2.png',
+        label: {
+          id: '02 — Hero Poster Ganda Bertumpuk & Potret Miring',
+          en: '02 — Overlapping Double-Poster Hero & Tilted Portrait'
+        }
+      },
+      {
+        type: 'image',
+        src: '/PORTOFOLIO/lorens-brutalist-3.png',
+        label: {
+          id: '03 — Indeks Proyek dengan Preview Video Auto-Loop',
+          en: '03 — Project Index with Floating Auto-Loop Video Preview'
+        }
+      },
+      {
+        type: 'image',
+        src: '/PORTOFOLIO/lorens-brutalist-4.png',
+        label: {
+          id: '04 — Halaman Arsip Kategori & Pemutar Media',
+          en: '04 — Dedicated Category Archive & Media Player'
+        }
+      },
+      {
+        type: 'image',
+        src: '/PORTOFOLIO/lorens-brutalist-5.png',
+        label: {
+          id: '05 — Dossier Pengembang & Matriks Teknologi',
+          en: '05 — Developer Dossier & Technical Stack Matrix'
+        }
+      },
+      {
+        type: 'image',
+        src: '/PORTOFOLIO/lorens-brutalist-6.png',
+        label: {
+          id: '06 — Indeks Layanan Bernomor (01 — 05)',
+          en: '06 — Numbered Services Index (01 — 05)'
+        }
+      },
+      {
+        type: 'image',
+        src: '/PORTOFOLIO/lorens-brutalist-1.png',
+        label: {
+          id: '07 — Footer Kolaborasi Oranye Monolitik',
+          en: '07 — Monolithic Orange Collaboration Footer'
+        }
+      }
+    ]
+  },
   // =========================================================
   // 01. CUSTOM CMS APPLICATION (BESPOKE CMS & SYSTEMS)
   // =========================================================
   {
     id: 'srimart-grosir',
-    index: '01',
+    index: '07',
     categoryId: 'custom-cms',
     category: { id: 'Aplikasi Custom CMS', en: 'Custom CMS Application' },
     title: 'SRIMART GROSIR',
@@ -439,7 +975,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   },
   {
     id: 'chata-studio',
-    index: '02',
+    index: '08',
     categoryId: 'custom-cms',
     category: { id: 'Aplikasi Custom CMS', en: 'Custom CMS Application' },
     title: 'CHATA STUDIO',
@@ -543,7 +1079,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   },
   {
     id: 'bts-sodong-net',
-    index: '03',
+    index: '09',
     categoryId: 'custom-cms',
     category: { id: 'Aplikasi Custom CMS', en: 'Custom CMS Application' },
     title: 'BTS SODONG NET',
@@ -605,7 +1141,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   },
   {
     id: 'desa-jatiroke',
-    index: '04',
+    index: '10',
     categoryId: 'custom-cms',
     category: { id: 'Aplikasi Custom CMS', en: 'Custom CMS Application' },
     title: 'DESA JATIROKE',
@@ -679,7 +1215,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   // =========================================================
   {
     id: 'aurelia-drive',
-    index: '05',
+    index: '11',
     categoryId: 'corporate-landing',
     category: { id: 'Corporate & Landing Page', en: 'Corporate & Landing Page' },
     title: 'AURELIA DRIVE',
@@ -735,7 +1271,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   },
   {
     id: 'matapulpen',
-    index: '06',
+    index: '12',
     categoryId: 'corporate-landing',
     category: { id: 'Corporate & Landing Page', en: 'Corporate & Landing Page' },
     title: 'MATAPULPEN',
@@ -837,7 +1373,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   },
   {
     id: 'ztech-7sol',
-    index: '07',
+    index: '13',
     categoryId: 'corporate-landing',
     category: { id: 'Corporate & Landing Page', en: 'Corporate & Landing Page' },
     title: 'ZTECH 7 SOL',
@@ -893,7 +1429,7 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
   },
   {
     id: 'desa-sukamulya',
-    index: '08',
+    index: '14',
     categoryId: 'corporate-landing',
     category: { id: 'Corporate & Landing Page', en: 'Corporate & Landing Page' },
     title: 'DESA SUKAMULYA',
@@ -989,236 +1525,6 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
         label: {
           id: '08 — Peta Lokasi & Footer Informasi',
           en: '08 — Interactive Territorial Map & Footer'
-        }
-      }
-    ]
-  },
-
-  // =========================================================
-  // 03. SHOPIFY CUSTOM E-COMMERCE (SHOPIFY COMMERCE)
-  // =========================================================
-  {
-    id: 'canalize-asia',
-    index: '09',
-    categoryId: 'shopify-commerce',
-    category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
-    title: 'CANALIZE.ASIA',
-    shortDesc: {
-      id: 'Toko online streetwear berbasis Shopify Liquid kustom dengan pengalaman belanja mobile dan pembayaran lokal.',
-      en: 'Custom Shopify Liquid streetwear storefront engineered with mobile-first merchandising and domestic Indonesian payments.'
-    },
-    about: {
-      id: 'Toko online streetwear kustom yang dibangun di atas Shopify. Merancang template Liquid kustom, navigasi lookbook & katalog responsif, laci keranjang belanja mobile yang cepat, dan integrasi metode pembayaran domestik Indonesia.',
-      en: 'A bespoke streetwear online storefront built on Shopify. Engineered custom Liquid templates, responsive lookbook & catalog filtering, streamlined mobile cart drawer, and integrated Indonesian payment methods.'
-    },
-    client: 'Canalize Apparel',
-    role: { id: 'Shopify Liquid Developer', en: 'Shopify Liquid Developer' },
-    launch: 'Mar 2025',
-    craft: {
-      id: [
-        'Template Kustom Shopify Liquid',
-        'UX Katalog & Keranjang Mobile-First',
-        'Integrasi Payment Gateway Indonesia',
-        'Merchandising Streetwear Editorial'
-      ],
-      en: [
-        'Custom Shopify Liquid Templates',
-        'Mobile-First Catalog & Cart UX',
-        'Indonesian Payment Gateway Setup',
-        'Editorial Streetwear Merchandising'
-      ]
-    },
-    accentColor: '#141413',
-    swatches: ['#141413', '#A3A3A3', '#FAFAFA'],
-    cover: '/projects/canalize-1.png',
-    liveUrl: 'https://canalize.asia',
-    frames: [
-      {
-        type: 'image',
-        src: '/projects/canalize-1.png',
-        label: {
-          id: '01 — Hero Storefront & Lookbook Streetwear',
-          en: '01 — Streetwear Storefront Hero & Lookbook'
-        }
-      },
-      {
-        type: 'image',
-        src: '/projects/canalize-2.png',
-        label: {
-          id: '02 — Grid Koleksi Busana Responsif',
-          en: '02 — Responsive Apparel Collection Grid'
-        }
-      },
-      {
-        type: 'image',
-        src: '/projects/canalize-3.png',
-        label: {
-          id: '03 — Detail Produk & Pilihan Ukuran',
-          en: '03 — Product Detail & Size Selection'
-        }
-      },
-      {
-        type: 'image',
-        src: '/projects/canalize-4.png',
-        label: {
-          id: '04 — Alur Checkout Mobile Cepat',
-          en: '04 — Streamlined Mobile Checkout Flow'
-        }
-      }
-    ]
-  },
-
-  // =========================================================
-  // 04. EDITORIAL PORTFOLIO WEBSITE (TALENT & SHOWCASE)
-  // =========================================================
-  {
-    id: 'sirene-portfolio',
-    index: '10',
-    categoryId: 'editorial-portfolio',
-    category: { id: 'Editorial Portfolio Website', en: 'Editorial Portfolio Website' },
-    title: 'SIRÈNE ARCHIVE',
-    shortDesc: {
-      id: 'Portofolio model high-fashion dan comp card digital dengan fitur auto-scroll lookbook & grid editorial monokrom.',
-      en: 'High-fashion model portfolio and digital comp card featuring auto-scroll lookbooks and monochrome editorial grids.'
-    },
-    about: {
-      id: 'Portofolio talenta mewah untuk Elena Rostova (SIRÈNE). Dirancang layaknya monograf fesyen independen—memadukan fotografi potret monokrom kontras tinggi, garis grid struktural halus, mode pemutaran lookbook otomatis, dan alur booking langsung.',
-      en: 'A luxury talent portfolio engineered for Elena Rostova (SIRÈNE). Designed like an independent fashion monograph—pairing high-contrast monochrome portrait framing, delicate structural grid hairlines, interactive auto-scroll lookbook playback, and direct talent booking.'
-    },
-    client: 'Elena Rostova / SIRÈNE',
-    role: { id: 'Editorial Web & Motion UI', en: 'Editorial Web & Motion UI' },
-    launch: 'Dec 2026',
-    craft: {
-      id: [
-        'Arah Visual Editorial Monokrom',
-        'Pemutaran Lookbook Auto-Scroll',
-        'Arsitektur Comp Card Digital',
-        'Alur Booking Talenta Langsung'
-      ],
-      en: [
-        'Monochrome Editorial Art Direction',
-        'Auto-Scroll Lookbook Playback',
-        'Digital Comp Card Architecture',
-        'Direct Talent Booking Flow'
-      ]
-    },
-    accentColor: '#141413',
-    swatches: ['#141413', '#7A7975', '#EAE8E3'],
-    cover: '/PORTOFOLIO/sirene-elena-rostova.png',
-    video: '/PORTOFOLIO/sirene-elena-rostova.mp4',
-    liveUrl: null,
-    frames: [
-      {
-        type: 'video',
-        src: '/PORTOFOLIO/sirene-elena-rostova.mp4',
-        poster: '/PORTOFOLIO/sirene-elena-rostova.png',
-        label: {
-          id: '01 — Demo Lookbook Auto-Scroll & Comp Card',
-          en: '01 — Auto-Scroll Editorial Lookbook & Comp Card Demo'
-        }
-      },
-      {
-        type: 'image',
-        src: '/PORTOFOLIO/sirene-elena-rostova.png',
-        label: {
-          id: '02 — Potret Hero & Spesifikasi Talenta',
-          en: '02 — Hero Portrait & Talent Specifications'
-        }
-      }
-    ]
-  },
-  {
-    id: 'lorens-brutalist',
-    index: '11',
-    categoryId: 'editorial-portfolio',
-    category: { id: 'Editorial Portfolio Website', en: 'Editorial Portfolio Website' },
-    title: 'LORENS BRUTALIST',
-    shortDesc: {
-      id: 'Portofolio developer Swiss Brutalist double-poster dengan kanvas grain taktil, indeks video hover, dan arsip kategori.',
-      en: 'Swiss Brutalist double-poster developer portfolio with tactile grain canvas, interactive hover video index, and category archives.'
-    },
-    about: {
-      id: 'Edisi portofolio Swiss Brutalist berkontras tinggi dengan poster ganda #FF4B0B yang saling bertumpuk, tipografi Space Grotesk & JetBrains Mono, preview video mengikuti kursor, halaman arsip kategori terpisah, serta tur rekaman otomatis.',
-      en: 'A high-contrast Swiss Brutalist portfolio edition crafted with overlapping #FF4B0B poster sheets, Space Grotesk & JetBrains Mono typography, cursor-following video previews, dedicated project category pages, and automated demo tour playback.'
-    },
-    client: 'Lorens Studio Edition',
-    role: { id: 'Desain & Rekayasa Full-Stack', en: 'Design & Full-Stack Engineering' },
-    launch: 'Dec 2026',
-    craft: {
-      id: [
-        'UI Poster Ganda Swiss Brutalist',
-        'Indeks Video Mengikuti Kursor',
-        'Halaman Arsip Kategori Terpisah',
-        'Tur Auto-Scroll Terkoreografi'
-      ],
-      en: [
-        'Swiss Brutalist Double-Poster UI',
-        'Cursor-Following Video Index',
-        'Dedicated Category Archive Pages',
-        'Choreographed Auto-Scroll Tour'
-      ]
-    },
-    accentColor: '#FF4B0B',
-    swatches: ['#FF4B0B', '#101010', '#F1EFE8'],
-    cover: '/PORTOFOLIO/lorens-brutalist-2.png',
-    video: '/PORTOFOLIO/lorens-brutalist-demo.mp4',
-    liveUrl: null,
-    frames: [
-      {
-        type: 'video',
-        src: '/PORTOFOLIO/lorens-brutalist-demo.mp4',
-        poster: '/PORTOFOLIO/lorens-brutalist-2.png',
-        label: {
-          id: '01 — Demo Interaktif Portofolio Swiss Brutalist',
-          en: '01 — Interactive Swiss Brutalist Portfolio Walkthrough'
-        }
-      },
-      {
-        type: 'image',
-        src: '/PORTOFOLIO/lorens-brutalist-2.png',
-        label: {
-          id: '02 — Hero Poster Ganda Bertumpuk & Potret Miring',
-          en: '02 — Overlapping Double-Poster Hero & Tilted Portrait'
-        }
-      },
-      {
-        type: 'image',
-        src: '/PORTOFOLIO/lorens-brutalist-3.png',
-        label: {
-          id: '03 — Indeks Proyek dengan Preview Video Auto-Loop',
-          en: '03 — Project Index with Floating Auto-Loop Video Preview'
-        }
-      },
-      {
-        type: 'image',
-        src: '/PORTOFOLIO/lorens-brutalist-4.png',
-        label: {
-          id: '04 — Halaman Arsip Kategori & Pemutar Media',
-          en: '04 — Dedicated Category Archive & Media Player'
-        }
-      },
-      {
-        type: 'image',
-        src: '/PORTOFOLIO/lorens-brutalist-5.png',
-        label: {
-          id: '05 — Dossier Pengembang & Matriks Teknologi',
-          en: '05 — Developer Dossier & Technical Stack Matrix'
-        }
-      },
-      {
-        type: 'image',
-        src: '/PORTOFOLIO/lorens-brutalist-6.png',
-        label: {
-          id: '06 — Indeks Layanan Bernomor (01 — 05)',
-          en: '06 — Numbered Services Index (01 — 05)'
-        }
-      },
-      {
-        type: 'image',
-        src: '/PORTOFOLIO/lorens-brutalist-1.png',
-        label: {
-          id: '07 — Footer Kolaborasi Oranye Monolitik',
-          en: '07 — Monolithic Orange Collaboration Footer'
         }
       }
     ]

@@ -84,7 +84,9 @@ export default function EditorialHeader({
             ? 'bg-transparent'
             : currentView === 'work'
             ? 'bg-transparent'
-            : 'bg-canvas/95 backdrop-blur-md lg:border-b lg:border-ink/5'
+            : currentView === 'project'
+            ? 'bg-canvas/90 backdrop-blur-xs lg:bg-transparent lg:backdrop-blur-none'
+            : 'bg-canvas border-b border-ink/5'
         }`}
       >
         {/* =====================================================

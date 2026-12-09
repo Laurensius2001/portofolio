@@ -28,8 +28,7 @@ function getDesktopCardOffsets(total: number): number[] {
   if (total <= 1) return [0];
   if (total === 2) return [0, 1];
   if (total === 3) return [-1, 0, 1];
-  if (total <= 5) return [-2, -1, 0, 1, 2];
-  return [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+  return [-2, -1, 0, 1, 2];
 }
 
 function getDrumOffsets(total: number): number[] {
@@ -43,16 +42,18 @@ function getMobileCardOffsets(total: number): number[] {
   if (total <= 1) return [0];
   if (total === 2) return [0, 1];
   if (total === 3) return [-1, 0, 1];
-  return [-3, -2, -1, 0, 1, 2, 3];
+  return [-2, -1, 0, 1, 2];
 }
 
 function ProjectCardMedia({
   project,
   isActive,
+  isNear = true,
   className = ''
 }: {
   project: EditorialProject;
   isActive: boolean;
+  isNear?: boolean;
   className?: string;
 }) {
   if (project.video && isActive) {
@@ -74,6 +75,9 @@ function ProjectCardMedia({
     <img
       src={project.cover}
       alt={project.title}
+      loading={isNear ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={isActive ? 'high' : 'low'}
       className={`pointer-events-none block w-auto max-w-full max-h-[250px] xl:max-h-[300px] 2xl:max-h-[340px] h-auto mx-auto shadow-[0_28px_70px_-20px_rgba(20,20,19,0.32)] ${className}`}
     />
   );
@@ -211,6 +215,17 @@ export default function SpatialWorkView({
     };
   }, []);
 
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [dragDelta, setDragDelta] = useState<{ x: number; y: number }>({
     x: 0,
@@ -286,43 +301,46 @@ export default function SpatialWorkView({
           className="relative w-full h-full flex items-center justify-center spatial-stage pointer-events-none"
           style={{ willChange: 'transform' }}
         >
-        {desktopSlots.map((slotIdx) => {
-          const offset = slotIdx - virtualIdx;
-          const projIdx = getWrappedIndex(slotIdx, total);
-          const proj = projects[projIdx];
-          const isActive = offset === 0;
+        {isDesktop &&
+          desktopSlots.map((slotIdx) => {
+            const offset = slotIdx - virtualIdx;
+            const projIdx = getWrappedIndex(slotIdx, total);
+            const proj = projects[projIdx];
+            const isActive = offset === 0;
+            const isNear = Math.abs(offset) <= 1;
 
-          return (
-            <div
-              key={`${activeCategory}-${slotIdx}`}
-              onClick={() => {
-                if (isActive) {
-                  onOpenDetail(proj.id);
-                } else {
-                  onStepProject(offset);
-                }
-              }}
-              title={isActive ? `Open ${proj.title}` : `Switch to ${proj.title}`}
-              className="spatial-card absolute w-[380px] xl:w-[480px] 2xl:w-[560px] flex items-center justify-center cursor-pointer group"
-              style={getDesktopCardStyle(offset)}
-            >
+            return (
               <div
-                key={isActive ? `desk-sway-${activeCategory}-${virtualIdx}` : undefined}
-                className={`relative overflow-hidden ${isActive ? cardSwayClass : ''}`}
-              >
-                <ProjectCardMedia
-                  project={proj}
-                  isActive={isActive}
-                  className={
-                    isActive
-                      ? 'transition-transform duration-700 ease-out group-hover:scale-[1.04]'
-                      : ''
+                key={`${activeCategory}-${slotIdx}`}
+                onClick={() => {
+                  if (isActive) {
+                    onOpenDetail(proj.id);
+                  } else {
+                    onStepProject(offset);
                   }
-                />
+                }}
+                title={isActive ? `Open ${proj.title}` : `Switch to ${proj.title}`}
+                className="spatial-card absolute w-[380px] xl:w-[480px] 2xl:w-[560px] flex items-center justify-center cursor-pointer group"
+                style={getDesktopCardStyle(offset)}
+              >
+                <div
+                  key={isActive ? `desk-sway-${activeCategory}-${virtualIdx}` : undefined}
+                  className={`relative overflow-hidden ${isActive ? cardSwayClass : ''}`}
+                >
+                  <ProjectCardMedia
+                    project={proj}
+                    isActive={isActive}
+                    isNear={isNear}
+                    className={
+                      isActive
+                        ? 'transition-transform duration-700 ease-out group-hover:scale-[1.04]'
+                        : ''
+                    }
+                  />
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
         </div>
       </div>
 
@@ -535,45 +553,48 @@ export default function SpatialWorkView({
               ).toFixed(2)}deg)`
             }}
           >
-            {mobileSlots.map((slotIdx) => {
-              const offset = slotIdx - virtualIdx;
-              const projIdx = getWrappedIndex(slotIdx, total);
-              const proj = projects[projIdx];
-              const isActive = offset === 0;
+            {!isDesktop &&
+              mobileSlots.map((slotIdx) => {
+                const offset = slotIdx - virtualIdx;
+                const projIdx = getWrappedIndex(slotIdx, total);
+                const proj = projects[projIdx];
+                const isActive = offset === 0;
+                const isNear = Math.abs(offset) <= 1;
 
-              return (
-                <div
-                  key={`mob-card-${activeCategory}-${slotIdx}`}
-                  onClick={() => {
-                    if (didDragRef.current) return;
-                    if (isActive) {
-                      onOpenDetail(proj.id);
-                    } else {
-                      onStepProject(offset);
-                    }
-                  }}
-                  className="spatial-card absolute w-[66%] sm:w-[340px] max-w-[290px] sm:max-w-[360px] flex items-center justify-center cursor-pointer group pointer-events-auto"
-                  style={getMobileCardStyle(offset)}
-                >
+                return (
                   <div
-                    key={isActive ? `mob-sway-${activeCategory}-${virtualIdx}` : undefined}
-                    className={`relative overflow-hidden shadow-[0_24px_55px_-18px_rgba(20,20,19,0.28)] ${
-                      isActive ? cardSwayClass : ''
-                    }`}
+                    key={`mob-card-${activeCategory}-${slotIdx}`}
+                    onClick={() => {
+                      if (didDragRef.current) return;
+                      if (isActive) {
+                        onOpenDetail(proj.id);
+                      } else {
+                        onStepProject(offset);
+                      }
+                    }}
+                    className="spatial-card absolute w-[66%] sm:w-[340px] max-w-[290px] sm:max-w-[360px] flex items-center justify-center cursor-pointer group pointer-events-auto"
+                    style={getMobileCardStyle(offset)}
                   >
-                    <ProjectCardMedia
-                      project={proj}
-                      isActive={isActive}
-                      className={`!max-h-[165px] sm:!max-h-[210px] ${
-                        isActive
-                          ? 'transition-transform duration-700 ease-out group-hover:scale-[1.04]'
-                          : ''
+                    <div
+                      key={isActive ? `mob-sway-${activeCategory}-${virtualIdx}` : undefined}
+                      className={`relative overflow-hidden shadow-[0_24px_55px_-18px_rgba(20,20,19,0.28)] ${
+                        isActive ? cardSwayClass : ''
                       }`}
-                    />
+                    >
+                      <ProjectCardMedia
+                        project={proj}
+                        isActive={isActive}
+                        isNear={isNear}
+                        className={`!max-h-[165px] sm:!max-h-[210px] ${
+                          isActive
+                            ? 'transition-transform duration-700 ease-out group-hover:scale-[1.04]'
+                            : ''
+                        }`}
+                      />
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
           </div>
         </div>
 

@@ -24,6 +24,8 @@ export default function AboutView({
             <img
               src={PROFILE_INFO.heroPortraitImage}
               alt={`${PROFILE_INFO.fullName} — Web Developer`}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-[50%_55%] grayscale contrast-115"
             />
           </div>

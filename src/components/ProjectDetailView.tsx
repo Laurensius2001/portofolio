@@ -24,7 +24,51 @@ export default function ProjectDetailView({
 }: ProjectDetailViewProps) {
   const t = UI_COPY[language].detail;
   const [activeFrame, setActiveFrame] = useState(0);
+  const [loadedFrames, setLoadedFrames] = useState<number[]>([0, 1]);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const swipeStartRef = useRef<number | null>(null);
+  const totalFrames = project.frames.length;
+
+  const markFramesLoaded = (indices: number[]) => {
+    setLoadedFrames((prev) => {
+      const additions = indices.filter(
+        (i) => i >= 0 && i < totalFrames && !prev.includes(i)
+      );
+      return additions.length > 0 ? [...prev, ...additions] : prev;
+    });
+  };
+
+  const stepLightbox = (delta: number) => {
+    setLightboxIdx((prev) => {
+      if (prev === null || totalFrames <= 1) return prev;
+      const next = (prev + delta + totalFrames) % totalFrames;
+      markFramesLoaded([next, next + 1]);
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setLightboxIdx(null);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev + 1 + totalFrames) % totalFrames
+        );
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev - 1 + totalFrames) % totalFrames
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxIdx, totalFrames]);
 
   useEffect(() => {
     const container = scrollContainerRef.current;
@@ -52,10 +96,47 @@ export default function ProjectDetailView({
     );
 
     frames.forEach((f) => observer.observe(f));
-    return () => observer.disconnect();
-  }, [project.id]);
+
+    // Progressive Lazy-Loading Observer (loads frames only as they approach scroll viewport)
+    const lazyObserver = new IntersectionObserver(
+      (entries) => {
+        const toLoad: number[] = [];
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idxAttr = entry.target.getAttribute('data-frame-idx');
+            if (idxAttr !== null) {
+              const idx = Number(idxAttr);
+              toLoad.push(idx, idx + 1);
+            }
+            lazyObserver.unobserve(entry.target);
+          }
+        });
+        if (toLoad.length > 0) {
+          setLoadedFrames((prev) => {
+            const additions = toLoad.filter(
+              (i) => i >= 0 && i < totalFrames && !prev.includes(i)
+            );
+            return additions.length > 0 ? [...prev, ...additions] : prev;
+          });
+        }
+      },
+      {
+        root: isDesktop ? container : null,
+        rootMargin: '320px 0px',
+        threshold: 0.01
+      }
+    );
+
+    frames.forEach((f) => lazyObserver.observe(f));
+
+    return () => {
+      observer.disconnect();
+      lazyObserver.disconnect();
+    };
+  }, [project.id, totalFrames]);
 
   const scrollToFrame = (fIdx: number) => {
+    markFramesLoaded([fIdx, fIdx + 1]);
     const target = document.getElementById(`frame-${fIdx}`);
     const container = scrollContainerRef.current;
     if (!target) return;
@@ -283,23 +364,36 @@ export default function ProjectDetailView({
                       }`}
                     >
                       {frame.type === 'video' ? (
-                        <video
-                          key={frame.src}
-                          src={frame.src}
-                          poster={frame.poster}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          preload="auto"
-                          controls
-                          className="block w-full max-h-[74vh] h-auto mx-auto shadow-sm"
-                        />
+                        <div className="relative group">
+                          <video
+                            key={frame.src}
+                            src={frame.src}
+                            poster={frame.poster}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                            controls
+                            className="block w-full max-h-[74vh] h-auto mx-auto shadow-sm"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setLightboxIdx(fIdx)}
+                            className="absolute top-3 right-3 px-2.5 py-1 bg-ink/80 hover:bg-cobalt text-canvas text-[10px] font-display uppercase tracking-wider opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                          >
+                            ⤢ {language === 'id' ? 'Perbesar' : 'Expand'}
+                          </button>
+                        </div>
                       ) : (
                         <img
                           src={frame.src}
                           alt={frame.label[language]}
-                          className="block w-full lg:w-auto max-w-full lg:max-h-[74vh] h-auto mx-auto shadow-sm"
+                          loading="eager"
+                          decoding="async"
+                          fetchPriority="high"
+                          onClick={() => setLightboxIdx(fIdx)}
+                          className="block w-full lg:w-auto max-w-full lg:max-h-[74vh] h-auto mx-auto shadow-sm cursor-zoom-in"
                         />
                       )}
                     </div>
@@ -321,6 +415,8 @@ export default function ProjectDetailView({
                 );
               }
 
+              const isLoaded = fIdx === 0 || loadedFrames.includes(fIdx);
+
               return (
                 <figure
                   key={`${project.id}-${fIdx}`}
@@ -329,27 +425,43 @@ export default function ProjectDetailView({
                   className={`showcase-frame ${
                     revealReady ? 'animate-meta-in' : 'opacity-0'
                   }`}
-                  style={{ animationDelay: `${260 + fIdx * 60}ms` }}
+                  style={{ animationDelay: `${260 + Math.min(fIdx, 4) * 60}ms` }}
                 >
                   <div className="w-full overflow-hidden">
-                    {frame.type === 'video' ? (
-                      <video
-                        key={frame.src}
-                        src={frame.src}
-                        poster={frame.poster}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="auto"
-                        controls
-                        className="block w-full max-h-[74vh] h-auto mx-auto shadow-sm"
-                      />
+                    {!isLoaded ? (
+                      <div className="w-full aspect-[16/10] bg-surface/75 animate-pulse flex items-center justify-center text-[11px] font-mono text-muted">
+                        {project.index}.{String(fIdx + 1).padStart(2, '0')}
+                      </div>
+                    ) : frame.type === 'video' ? (
+                      <div className="relative group">
+                        <video
+                          key={frame.src}
+                          src={frame.src}
+                          poster={frame.poster}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          preload="metadata"
+                          controls
+                          className="block w-full max-h-[74vh] h-auto mx-auto shadow-sm"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setLightboxIdx(fIdx)}
+                          className="absolute top-3 right-3 px-2.5 py-1 bg-ink/80 hover:bg-cobalt text-canvas text-[10px] font-display uppercase tracking-wider opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                        >
+                          ⤢ {language === 'id' ? 'Perbesar' : 'Expand'}
+                        </button>
+                      </div>
                     ) : (
                       <img
                         src={frame.src}
                         alt={frame.label[language]}
-                        className="block w-full lg:w-auto max-w-full lg:max-h-[74vh] h-auto mx-auto shadow-sm"
+                        loading="lazy"
+                        decoding="async"
+                        onClick={() => setLightboxIdx(fIdx)}
+                        className="block w-full lg:w-auto max-w-full lg:max-h-[74vh] h-auto mx-auto shadow-sm cursor-zoom-in"
                       />
                     )}
                   </div>
@@ -390,31 +502,190 @@ export default function ProjectDetailView({
           style={{ animationDelay: '240ms' }}
         >
           <div className="flex flex-col gap-2 w-14">
-            {project.frames.map((frame, fIdx) => (
-              <button
-                key={`${project.id}-thumb-${fIdx}`}
-                type="button"
-                onClick={() => scrollToFrame(fIdx)}
-                className={`minimap-thumb w-full aspect-[16/10] bg-surface overflow-hidden opacity-45 hover:opacity-100 cursor-pointer relative ${
-                  activeFrame === fIdx ? 'is-active' : ''
-                }`}
-                aria-label={`Jump to visual ${fIdx + 1}`}
-              >
-                <img
-                  src={frame.type === 'video' ? frame.poster || project.cover : frame.src}
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
-                {frame.type === 'video' && (
-                  <span className="absolute inset-0 bg-ink/35 flex items-center justify-center text-[8px] font-bold text-white">
-                    ▶
-                  </span>
-                )}
-              </button>
-            ))}
+            {project.frames.map((frame, fIdx) => {
+              const thumbLoaded = fIdx === 0 || loadedFrames.includes(fIdx);
+              return (
+                <button
+                  key={`${project.id}-thumb-${fIdx}`}
+                  type="button"
+                  onClick={() => scrollToFrame(fIdx)}
+                  className={`minimap-thumb w-full aspect-[16/10] bg-surface overflow-hidden opacity-45 hover:opacity-100 cursor-pointer relative ${
+                    activeFrame === fIdx ? 'is-active' : ''
+                  }`}
+                  aria-label={`Jump to visual ${fIdx + 1}`}
+                >
+                  {thumbLoaded ? (
+                    <img
+                      src={frame.type === 'video' ? frame.poster || project.cover : frame.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="w-full h-full flex items-center justify-center text-[8px] font-mono text-ink/50">
+                      {String(fIdx + 1).padStart(2, '0')}
+                    </span>
+                  )}
+                  {frame.type === 'video' && (
+                    <span className="absolute inset-0 bg-ink/35 flex items-center justify-center text-[8px] font-bold text-white">
+                      ▶
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </aside>
       </div>
+
+      {/* =========================================================
+          FULLSCREEN LIGHTBOX & SLIDE MODAL
+      ========================================================== */}
+      {lightboxIdx !== null && project.frames[lightboxIdx] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={project.title}
+          onClick={() => setLightboxIdx(null)}
+          onPointerDown={(e) => {
+            swipeStartRef.current = e.clientX;
+          }}
+          onPointerUp={(e) => {
+            if (swipeStartRef.current === null || totalFrames <= 1) return;
+            const diffX = swipeStartRef.current - e.clientX;
+            swipeStartRef.current = null;
+            if (Math.abs(diffX) > 45) {
+              stepLightbox(diffX > 0 ? 1 : -1);
+            }
+          }}
+          className="fixed inset-0 z-[9995] bg-ink/94 backdrop-blur-md text-canvas flex flex-col justify-between p-4 sm:p-8 select-none animate-view-enter"
+        >
+          {/* Top Bar */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center justify-between gap-4 border-b border-canvas/10 pb-3"
+          >
+            <div className="flex items-baseline gap-3 min-w-0">
+              <span className="font-display font-bold text-xs sm:text-sm tracking-tight uppercase truncate">
+                {project.title}
+              </span>
+              <span className="text-[11px] font-mono text-canvas/60 shrink-0">
+                {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
+                {String(totalFrames).padStart(2, '0')}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(null)}
+              aria-label="Close lightbox"
+              className="px-2.5 py-1 border border-canvas/20 hover:border-canvas hover:bg-canvas hover:text-ink text-[11px] font-display uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+            >
+              ✕ {language === 'id' ? 'Tutup' : 'Close'}
+            </button>
+          </div>
+
+          {/* Center Slide Viewport + Prev/Next Controls */}
+          <div className="flex-1 flex items-center justify-between gap-2 sm:gap-6 min-h-0 py-4 relative">
+            {totalFrames > 1 && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stepLightbox(-1);
+                }}
+                aria-label="Previous slide"
+                className="z-10 w-9 h-9 sm:w-12 sm:h-12 rounded-full border border-canvas/25 bg-ink/60 hover:bg-canvas hover:text-ink flex items-center justify-center text-sm sm:text-lg transition-colors cursor-pointer shrink-0"
+              >
+                ←
+              </button>
+            )}
+
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex-1 h-full flex items-center justify-center min-w-0 overflow-hidden"
+            >
+              {project.frames[lightboxIdx].type === 'video' ? (
+                <video
+                  key={`lb-vid-${lightboxIdx}-${project.frames[lightboxIdx].src}`}
+                  src={project.frames[lightboxIdx].src}
+                  poster={project.frames[lightboxIdx].poster}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  className="max-w-full max-h-[68vh] sm:max-h-[74vh] w-auto h-auto shadow-2xl"
+                />
+              ) : (
+                <img
+                  key={`lb-img-${lightboxIdx}-${project.frames[lightboxIdx].src}`}
+                  src={project.frames[lightboxIdx].src}
+                  alt={project.frames[lightboxIdx].label[language]}
+                  className="max-w-full max-h-[68vh] sm:max-h-[74vh] w-auto h-auto object-contain shadow-2xl animate-view-enter"
+                />
+              )}
+            </div>
+
+            {totalFrames > 1 && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stepLightbox(1);
+                }}
+                aria-label="Next slide"
+                className="z-10 w-9 h-9 sm:w-12 sm:h-12 rounded-full border border-canvas/25 bg-ink/60 hover:bg-canvas hover:text-ink flex items-center justify-center text-sm sm:text-lg transition-colors cursor-pointer shrink-0"
+              >
+                →
+              </button>
+            )}
+          </div>
+
+          {/* Bottom Thumbnail Slider Strip */}
+          {totalFrames > 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pt-3 border-t border-canvas/10"
+            >
+              {project.frames.map((frame, fIdx) => (
+                <button
+                  key={`lb-thumb-${fIdx}`}
+                  type="button"
+                  onClick={() => {
+                    markFramesLoaded([fIdx, fIdx + 1]);
+                    setLightboxIdx(fIdx);
+                  }}
+                  aria-label={`Slide ${fIdx + 1}`}
+                  className={`relative w-14 sm:w-16 aspect-[16/10] shrink-0 overflow-hidden transition-all cursor-pointer ${
+                    lightboxIdx === fIdx
+                      ? 'opacity-100 ring-2 ring-cobalt ring-offset-2 ring-offset-ink scale-105'
+                      : 'opacity-40 hover:opacity-85'
+                  }`}
+                >
+                  <img
+                    src={
+                      frame.type === 'video'
+                        ? frame.poster || project.cover
+                        : frame.src
+                    }
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                  {frame.type === 'video' && (
+                    <span className="absolute inset-0 bg-ink/40 flex items-center justify-center text-[9px] text-white">
+                      ▶
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }
