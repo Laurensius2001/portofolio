@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Music, Pause } from 'lucide-react';
 import {
   PROFILE_INFO,
   UI_COPY,
   type Lang
 } from '../data/editorialPortfolioData';
+
+const TRACK_SRC = '/Kehlani%20-%20Folded%20_%20A%20COLORS%20SHOW%20%5BvD1bemWtjUU%5D.mp3';
 
 export type ViewName = 'work' | 'project' | 'about' | 'process' | 'contact';
 
@@ -40,6 +43,18 @@ export default function EditorialHeader({
   const [clock, setClock] = useState<string>(getJakartaTimeString);
   const [copied, setCopied] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      void audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  };
 
   const copy = UI_COPY[language].header;
 
@@ -125,8 +140,27 @@ export default function EditorialHeader({
             <sup className="text-[10px] font-medium ml-0.5">©</sup>
           </button>
 
-          {/* Right: Compact Language Switcher (Hidden on work? No, accessible cleanly) */}
-          <div className="flex items-center gap-1 text-[10px] font-display uppercase tracking-wider z-10 bg-canvas/75 backdrop-blur-xs px-1.5 py-0.5">
+          {/* Right: Compact Music Toggle + Language Switcher */}
+          <div className="flex items-center gap-2 z-10">
+            <button
+              type="button"
+              onClick={toggleMusic}
+              aria-label={isMusicPlaying ? 'Pause music' : 'Play music'}
+              title="Kehlani — Folded (A COLORS SHOW)"
+              className={`w-6 h-6 rounded-full border flex items-center justify-center transition-colors cursor-pointer bg-canvas/75 backdrop-blur-xs ${
+                isMusicPlaying
+                  ? 'border-cobalt text-cobalt'
+                  : 'border-ink/20 text-ink/70 hover:border-ink hover:text-ink'
+              }`}
+            >
+              {isMusicPlaying ? (
+                <Pause className="w-2.5 h-2.5" />
+              ) : (
+                <Music className="w-2.5 h-2.5" />
+              )}
+            </button>
+
+            <div className="flex items-center gap-1 text-[10px] font-display uppercase tracking-wider bg-canvas/75 backdrop-blur-xs px-1.5 py-0.5">
             <button
               type="button"
               onClick={() => onChangeLanguage('id')}
@@ -150,6 +184,7 @@ export default function EditorialHeader({
             >
               EN
             </button>
+            </div>
           </div>
         </div>
 
@@ -196,7 +231,7 @@ export default function EditorialHeader({
             </nav>
           </div>
 
-          {/* Col 3: Status / Auto Showcase Trigger */}
+          {/* Col 3: Status / Auto Showcase Trigger + Music Player */}
           <div className="col-span-2 pointer-events-auto">
             <span className="block text-[11px] text-muted">
               {copy.statusLabel}{' '}
@@ -204,19 +239,40 @@ export default function EditorialHeader({
                 {copy.statusValue}
               </span>
             </span>
-            {onToggleAutoShowcase && (
+            <div className="mt-1.5 flex items-center gap-3">
+              {onToggleAutoShowcase && (
+                <button
+                  type="button"
+                  onClick={onToggleAutoShowcase}
+                  className={`inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
+                    isAutoShowcase
+                      ? 'text-cobalt font-semibold'
+                      : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  <span>{isAutoShowcase ? copy.stopDemo : copy.autoTour}</span>
+                </button>
+              )}
+
               <button
                 type="button"
-                onClick={onToggleAutoShowcase}
-                className={`mt-1.5 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
-                  isAutoShowcase
+                onClick={toggleMusic}
+                aria-label={isMusicPlaying ? 'Pause music' : 'Play music'}
+                title="Kehlani — Folded (A COLORS SHOW)"
+                className={`inline-flex items-center gap-1 text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
+                  isMusicPlaying
                     ? 'text-cobalt font-semibold'
                     : 'text-muted hover:text-ink'
                 }`}
               >
-                <span>{isAutoShowcase ? copy.stopDemo : copy.autoTour}</span>
+                {isMusicPlaying ? (
+                  <Pause className="w-3 h-3" />
+                ) : (
+                  <Music className="w-3 h-3" />
+                )}
+                <span>{isMusicPlaying ? 'On' : 'Play'}</span>
               </button>
-            )}
+            </div>
           </div>
 
           {/* Col 4: Working Globally + Live Clock + Language Switcher */}
@@ -338,21 +394,51 @@ export default function EditorialHeader({
               )}
             </div>
 
-            {onToggleAutoShowcase && (
+            <div className="flex items-center gap-3 shrink-0">
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onToggleAutoShowcase();
-                }}
-                className="text-[12px] font-medium text-ink underline underline-offset-4 decoration-ink/60 hover:text-cobalt transition-colors cursor-pointer shrink-0"
+                onClick={toggleMusic}
+                aria-label={isMusicPlaying ? 'Pause music' : 'Play music'}
+                className={`inline-flex items-center gap-1 text-[11px] font-medium underline underline-offset-4 cursor-pointer transition-colors ${
+                  isMusicPlaying
+                    ? 'text-cobalt decoration-cobalt'
+                    : 'text-ink decoration-ink/60 hover:text-cobalt'
+                }`}
               >
-                {isAutoShowcase ? copy.stopDemo : `${copy.autoTour}`}
+                {isMusicPlaying ? (
+                  <Pause className="w-3 h-3" />
+                ) : (
+                  <Music className="w-3 h-3" />
+                )}
+                <span>{isMusicPlaying ? 'Pause' : 'Music'}</span>
               </button>
-            )}
+
+              {onToggleAutoShowcase && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onToggleAutoShowcase();
+                  }}
+                  className="text-[12px] font-medium text-ink underline underline-offset-4 decoration-ink/60 hover:text-cobalt transition-colors cursor-pointer shrink-0"
+                >
+                  {isAutoShowcase ? copy.stopDemo : `${copy.autoTour}`}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
+
+      <audio
+        ref={audioRef}
+        src={TRACK_SRC}
+        loop
+        preload="none"
+        onPlay={() => setIsMusicPlaying(true)}
+        onPause={() => setIsMusicPlaying(false)}
+        onEnded={() => setIsMusicPlaying(false)}
+      />
     </>
   );
 }

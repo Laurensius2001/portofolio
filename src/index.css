@@ -3,6 +3,7 @@
 @theme {
   --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
   --font-editorial: "Instrument Serif", serif;
+  --font-preloader: "Syne", "Plus Jakarta Sans", sans-serif;
   --font-sans: "Inter", sans-serif;
   --color-canvas: #F2F0EB;
   --color-surface: #E8E5DE;
@@ -317,4 +318,64 @@
 
 .animate-card-sway-prev {
   animation: cardSwayPrev 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes curtainPushReveal {
+  0% {
+    transform: translate3d(0px, 0px, 0px);
+    animation-timing-function: cubic-bezier(0.25, 0.8, 0.35, 1);
+  }
+  16% {
+    transform: translate3d(clamp(135px, 18vw, 260px), 0px, 0px);
+    animation-timing-function: cubic-bezier(0.42, 0.05, 0.38, 0.95);
+  }
+  44% {
+    transform: translate3d(52vw, 0px, 0px);
+    animation-timing-function: cubic-bezier(0.38, 0.1, 0.25, 1);
+  }
+  63% {
+    transform: translate3d(84vw, 0px, 0px);
+    animation-timing-function: ease-in-out;
+  }
+  76% {
+    transform: translate3d(82.8vw, 0px, 0px);
+    animation-timing-function: cubic-bezier(0.35, 0.45, 0.45, 1);
+  }
+  100% {
+    transform: translate3d(calc(100vw + clamp(280px, 34vw, 490px)), 0px, 0px);
+  }
+}
+
+@keyframes boyStrainEffort {
+  0%,
+  61% {
+    transform: rotate(0deg) translate3d(0px, 0px, 0px);
+  }
+  65% {
+    transform: rotate(-1.5deg) translate3d(-3px, 1px, 0px);
+  }
+  68% {
+    transform: rotate(1deg) translate3d(2px, -1px, 0px);
+  }
+  71% {
+    transform: rotate(-2deg) translate3d(-4px, 1px, 0px);
+  }
+  74% {
+    transform: rotate(1.2deg) translate3d(2px, 0px, 0px);
+  }
+  76% {
+    transform: rotate(-2.2deg) translate3d(-4px, 1px, 0px);
+  }
+  82%,
+  100% {
+    transform: rotate(1.5deg) translate3d(6px, 0px, 0px);
+  }
+}
+
+.animate-curtain-push {
+  animation: curtainPushReveal 7.8s forwards;
+}
+
+.animate-boy-strain {
+  animation: boyStrainEffort 7.8s linear forwards;
 }
