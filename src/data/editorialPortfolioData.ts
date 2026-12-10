@@ -21,8 +21,8 @@ export const WORK_CATEGORIES: WorkCategoryDef[] = [
   },
   {
     id: 'custom-cms',
-    label: { id: 'CUSTOM CMS APPLICATION', en: 'CUSTOM CMS APPLICATION' },
-    sublabel: { id: 'CMS & Sistem Kustom', en: 'Bespoke CMS & Systems' }
+    label: { id: 'CUSTOM CMS & DASHBOARD', en: 'CUSTOM CMS & DASHBOARD' },
+    sublabel: { id: 'CMS, Sistem & Monitoring', en: 'Bespoke CMS & Monitoring' }
   },
   {
     id: 'corporate-landing',
@@ -1525,6 +1525,100 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
         label: {
           id: '08 — Peta Lokasi & Footer Informasi',
           en: '08 — Interactive Territorial Map & Footer'
+        }
+      }
+    ]
+  },
+  {
+    id: 'nexora-dashboard',
+    index: '15',
+    categoryId: 'custom-cms',
+    category: { id: 'Dashboard Monitoring & CMS', en: 'Monitoring Dashboard & CMS' },
+    title: 'NEXORA DASHBOARD MONITOR',
+    shortDesc: {
+      id: 'Platform Dashboard Monitoring & Revenue Intelligence 15 modul untuk pantau MRR real-time, kesehatan akun, dan deteksi risiko churn.',
+      en: '15-module Monitoring Dashboard & Revenue Intelligence platform tracking real-time MRR, account health, and AI churn signals.'
+    },
+    about: {
+      id: 'Aplikasi Dashboard Monitoring SaaS & Revenue Intelligence untuk tim RevOps modern. Menghadirkan dashboard pemantauan real-time 15 modul: monitoring Total Revenue & MRR langsung, funnel akuisisi pengguna, radar kesehatan akun heksagonal, tabel monitoring Accounts at Risk, sinkronisasi Stripe/Snowflake/HubSpot, matriks harga ARR, hingga command palette ⌘K.',
+      en: 'An enterprise SaaS Monitoring Dashboard & Revenue Intelligence workspace for high-velocity RevOps teams. Features a 15-module live monitoring console: real-time Total Revenue & MRR telemetry, user acquisition funnels, 5-pillar hexagonal account health radar, Accounts at Risk monitoring tables, bi-directional Stripe/Snowflake/HubSpot sync, ARR pricing plans, and ⌘K command palette.'
+    },
+    client: 'Nexora Telemetry',
+    role: { id: 'Dashboard Monitor & SaaS UI Engineer', en: 'Monitoring Dashboard & SaaS UI Engineer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Dashboard Monitoring Revenue Real-Time',
+        'Sistem Pemantauan Risiko & Churn AI',
+        'Visualisasi MRR, Funnel & Radar Heksagonal',
+        'Workspace Dark-Mode & Command Palette ⌘K'
+      ],
+      en: [
+        'Real-Time Revenue Monitoring Dashboard',
+        'AI Churn & Account Risk Monitoring',
+        'MRR, Funnel & Hexagonal Health Charts',
+        'Dark-Mode Workspace & ⌘K Command UI'
+      ]
+    },
+    accentColor: '#6366F1',
+    swatches: ['#0B0D17', '#6366F1', '#2DD4BF'],
+    cover: '/dahsbord/1.png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/dahsbord/1.png',
+        label: {
+          id: '01 — Dashboard Overview, KPI Revenue, Funnel & Accounts at Risk',
+          en: '01 — Live Overview Dashboard, Revenue KPIs, Funnel & Risk Table'
+        }
+      },
+      {
+        type: 'image',
+        src: '/dahsbord/2.png',
+        label: {
+          id: '02 — Hero Revenue Intelligence & Simulator Stack Interaktif',
+          en: '02 — Command Your Revenue Intelligence Hero & Stack Simulator'
+        }
+      },
+      {
+        type: 'image',
+        src: '/dahsbord/3.png',
+        label: {
+          id: '03 — Metrik ARR Global & Pemilih 15 Modul Enterprise',
+          en: '03 — Global ARR Metrics & 15-Module Enterprise Selector'
+        }
+      },
+      {
+        type: 'image',
+        src: '/dahsbord/4.png',
+        label: {
+          id: '04 — Pratinjau Modul Revenue Pulse & Grafik Pertumbuhan MRR',
+          en: '04 — Revenue & KPI Pulse Interactive Module & MRR Chart'
+        }
+      },
+      {
+        type: 'image',
+        src: '/dahsbord/5.png',
+        label: {
+          id: '05 — Integrasi Data Dua Arah, Telemetry SDK & AI Risk Briefs',
+          en: '05 — Bi-Directional Data Plane, Telemetry SDK & AI Slack Alerts'
+        }
+      },
+      {
+        type: 'image',
+        src: '/dahsbord/6.png',
+        label: {
+          id: '06 — Struktur Paket Harga ARR (Pro, Business & Enterprise)',
+          en: '06 — Predictable ARR Pricing Plans (Pro, Business & Enterprise)'
+        }
+      },
+      {
+        type: 'image',
+        src: '/dahsbord/7.png',
+        label: {
+          id: '07 — Testimoni Tim RevOps & Akordeon FAQ Arsitektur',
+          en: '07 — Customer Outcomes & Architecture Onboarding FAQ'
         }
       }
     ]
