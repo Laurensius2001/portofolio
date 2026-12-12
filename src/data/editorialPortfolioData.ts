@@ -1622,5 +1622,83 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
         }
       }
     ]
+  },
+  {
+    id: 'containmorehate',
+    index: '16',
+    categoryId: 'shopify-commerce',
+    category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
+    title: 'CONTAINMOREHATE',
+    shortDesc: {
+      id: 'Storefront streetwear monokrom bergaya raw editorial dengan grid katalog grafis, detail ukuran cepat, lookbook drag/scroll, dan checkout bertahap.',
+      en: 'Raw editorial monochrome streetwear storefront with graphic catalog grid, quick-add cards, drag-scroll lookbook, and multi-step Shopify checkout.'
+    },
+    about: {
+      id: 'Toko online streetwear independen untuk CONTAINMOREHATE (New Collection 2026). Mengusung arah visual brutalist bersih berlatar terang dengan hero split-portrait, etalase T-shirt & hoodie dengan tombol + Add to Cart cepat, halaman detail varian S–XL, alur checkout 3-langkah (Information, Payment, Confirmation), serta lookbook drag/scroll berlatar tipografi raksasa.',
+      en: 'An independent streetwear online storefront crafted for CONTAINMOREHATE (New Collection 2026). Pairs a stark light editorial aesthetic with a split-portrait hero, quick-add product grid across T-Shirts & Hoodies, S–XL variant product pages, a 3-step Shopify-style checkout flow, and a kinetic drag/scroll lookbook.'
+    },
+    client: 'CONTAINMOREHATE',
+    role: { id: 'Shopify & Streetwear Storefront Developer', en: 'Shopify & Streetwear Storefront Developer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Storefront Streetwear Editorial Kustom',
+        'Katalog Grafis & Aksi Add-to-Cart Cepat',
+        'Alur Checkout 3-Tahap Ala Shopify',
+        'Lookbook Drag & Scroll Tipografi Besar'
+      ],
+      en: [
+        'Custom Editorial Streetwear Storefront',
+        'Graphic Catalog Grid & Quick Add-to-Cart',
+        '3-Step Shopify-Style Checkout Flow',
+        'Kinetic Drag/Scroll Editorial Lookbook'
+      ]
+    },
+    accentColor: '#141413',
+    swatches: ['#141413', '#F5F5F4', '#9CA3AF'],
+    cover: '/containmorehate/1.png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/containmorehate/1.png',
+        label: {
+          id: '01 — Hero Split-Portrait CONTAIN MORE HATE (Collection 2026)',
+          en: '01 — CONTAIN MORE HATE Split-Portrait Hero (Collection 2026)'
+        }
+      },
+      {
+        type: 'image',
+        src: '/containmorehate/2.png',
+        label: {
+          id: '02 — Katalog Koleksi & Tombol + Add to Cart',
+          en: '02 — Streetwear Collection Grid & Quick + Add to Cart'
+        }
+      },
+      {
+        type: 'image',
+        src: '/containmorehate/3.png',
+        label: {
+          id: '03 — Halaman Detail Produk & Pemilih Ukuran S–XL',
+          en: '03 — Product Detail View & S–XL Size Selector'
+        }
+      },
+      {
+        type: 'image',
+        src: '/containmorehate/5.png',
+        label: {
+          id: '04 — Alur Checkout 3-Tahap & Ringkasan Pesanan',
+          en: '04 — 3-Step Checkout Flow & Order Summary'
+        }
+      },
+      {
+        type: 'image',
+        src: '/containmorehate/6.png',
+        label: {
+          id: '05 — Lookbook Interaktif Drag/Scroll Tipografi Raksasa',
+          en: '05 — Kinetic Drag/Scroll Monumental Type Lookbook'
+        }
+      }
+    ]
   }
 ];
