@@ -475,8 +475,86 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
     ]
   },
   {
-    id: 'roast-ritual',
+    id: 'kode-studio',
     index: '02',
+    categoryId: 'shopify-commerce',
+    category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
+    title: 'KØDE® STUDIO',
+    shortDesc: {
+      id: 'Storefront e-commerce fashion arsitektural Stockholm–Seoul dengan katalog filter multi-kategori, halaman detail produk, dan lookbook editorial interaktif.',
+      en: 'Architectural Stockholm–Seoul fashion e-commerce storefront featuring multi-category catalog filtering, product detail view, and interactive editorial lookbook.'
+    },
+    about: {
+      id: 'Platform e-commerce luxury & minimalist tailoring untuk KØDE® Studio (Archive Edition 026 / Winter 2026 — Stockholm / Seoul Chapter). Mengusung tipografi editorial bersih, marquee announcement bar, etalase koleksi 8 siluet arsitektural, halaman Complete Catalog dengan filter kategori (Outerwear, Tops, Bottoms, Knitwear, Accessories), pencarian kata kunci, pemilih ukuran interaktif, serta Lookbook bergaya majalah.',
+      en: 'Luxury & minimalist tailoring e-commerce storefront built for KØDE® Studio (Archive Edition 026 / Winter 2026 — Stockholm / Seoul Chapter). Features clean editorial typography, marquee announcement bar, 8-silhouette archive showcase, Complete Catalog with category filters (Outerwear, Tops, Bottoms, Knitwear, Accessories), keyword search, interactive size selector, and magazine-style Lookbook.'
+    },
+    client: 'KØDE® Studio',
+    role: { id: 'Custom Shopify & E-Commerce Developer', en: 'Custom Shopify & E-Commerce Developer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Storefront Fashion Arsitektural Kustom',
+        'Katalog Lengkap & Filter Multi-Kategori',
+        'Halaman Detail Produk & Pemilih Ukuran',
+        'Lookbook Editorial Bergaya Majalah'
+      ],
+      en: [
+        'Custom Architectural Fashion Storefront',
+        'Complete Catalog & Multi-Category Filters',
+        'Product Detail & Interactive Size Selector',
+        'Magazine-Style Editorial Lookbook'
+      ]
+    },
+    accentColor: '#1E293B',
+    swatches: ['#1E293B', '#F5F5F0', '#141413'],
+    cover: '/codestudio/1.png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/codestudio/1.png',
+        label: {
+          id: '01 — Hero Storefront KØDE® Studio & Koleksi Winter 2026',
+          en: '01 — KØDE® Studio Storefront Hero & Winter 2026 Collection'
+        }
+      },
+      {
+        type: 'image',
+        src: '/codestudio/2.png',
+        label: {
+          id: '02 — Beranda Lengkap & Etalase 8 Siluet Arsitektural',
+          en: '02 — Full Storefront Home & 8-Silhouette Archive Lineup'
+        }
+      },
+      {
+        type: 'image',
+        src: '/codestudio/3.png',
+        label: {
+          id: '03 — Complete Catalog, Filter Kategori & Pencarian Kata Kunci',
+          en: '03 — Complete Catalog, Category Filters & Keyword Search'
+        }
+      },
+      {
+        type: 'image',
+        src: '/codestudio/4.png',
+        label: {
+          id: '04 — Detail Produk Architectural Black Nappa Leather Jacket & Cart',
+          en: '04 — Architectural Black Nappa Leather Jacket Detail & Cart'
+        }
+      },
+      {
+        type: 'image',
+        src: '/codestudio/5.png',
+        label: {
+          id: '05 — Lookbook Editorial Interaktif (Oatmeal & Ivory)',
+          en: '05 — Interactive Editorial Lookbook (Oatmeal & Ivory)'
+        }
+      }
+    ]
+  },
+  {
+    id: 'roast-ritual',
+    index: '03',
     categoryId: 'corporate-landing',
     category: { id: 'Corporate & Landing Page', en: 'Corporate & Landing Page' },
     title: 'ROAST RITUAL',

@@ -46,10 +46,10 @@ export default function Preloader({ onFinish }: { onFinish?: () => void }) {
             transform: isCleared ? 'scale(1)' : 'scale(0.97)'
           }}
         >
-          <h1 className="font-preloader font-extrabold text-[11.2vw] sm:text-[8.5vw] lg:text-[6.8vw] leading-[0.86] tracking-[-0.04em] uppercase text-ink">
-            LORENS
+          <h1 className="font-preloader font-bold text-[10.5vw] sm:text-[7.5vw] lg:text-[5.5vw] leading-[0.9] tracking-[0.01em] uppercase text-ink">
+            WELCOME TO
             <br />
-            ADONARA
+            MY PORTFOLIO
           </h1>
         </div>
       </div>
