@@ -357,119 +357,71 @@ export const UI_COPY = {
 
 export const EDITORIAL_PROJECTS: EditorialProject[] = [
   {
-    id: 'devora-archive',
+    id: 'vantage-clo',
     index: '01',
     categoryId: 'shopify-commerce',
     category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
-    title: 'DÉVORA.ARCHIVE',
+    title: 'VANTAGE® CLO',
     shortDesc: {
-      id: 'Storefront brutalist monokrom kustom bergaya Shopify dengan katalog filter arsip, laci tas belanja, checkout multi-metode, dan Cult.Journal.',
-      en: 'Custom monochrome brutalist Shopify-style storefront featuring archive filters, slide-over shopping bag, multi-method checkout, and Cult.Journal.'
+      id: 'Storefront e-commerce streetwear & outerwear kontemporer dengan hero shoppable hotspot interaktif, katalog multi-kategori, dan halaman detail produk.',
+      en: 'Contemporary streetwear & outerwear e-commerce storefront featuring interactive shoppable hero hotspots, multi-category catalog, and product detail view.'
     },
     about: {
-      id: 'Platform e-commerce luxury technical outerwear & tailored monochrome untuk DÉVORA Studio (Drop 08). Mengusung grid brutalist Swiss kontras tinggi dengan etalase koleksi 8-item, halaman departemen butik, filter katalog multi-atribut, laci shopping bag live subtotal, simulasi checkout (Kartu, Virtual Account, QRIS & kode promo DEVORA10), lookbook Monolith Series.08, serta publikasi Cult.Journal.',
-      en: 'Luxury technical outerwear & monochrome tailoring storefront built for DÉVORA Studio (Drop 08). Features a high-contrast Swiss brutalist grid, 8-piece archive drop showcase, flagship departments, multi-attribute catalog filtering, live slide-over shopping bag drawer, Shopify-style checkout (Card, VA, QRIS & promo DEVORA10), Monolith Series.08 lookbook, and Cult.Journal.'
+      id: 'Platform e-commerce luxury streetwear untuk VANTAGE® CLO (Black Friday & AW26 Drop). Mengusung hero editorial interaktif dengan hotspot produk langsung (quick-size S–XL), etalase 12 siluet outerwear & aksesori dengan filter kategori (Outerwear, Hoodies & Tops, Bottoms, Footwear, Accessories), serta halaman detail produk dengan galeri thumbnail dan wishlist.',
+      en: 'Luxury streetwear e-commerce storefront crafted for VANTAGE® CLO (Black Friday & AW26 Drop). Features an interactive shoppable hero with live product hotspots (quick-size S–XL), a 12-piece outerwear & accessories catalog with category filtering (Outerwear, Hoodies & Tops, Bottoms, Footwear, Accessories), and product detail pages with thumbnail galleries and wishlist.'
     },
-    client: 'DÉVORA Studio',
+    client: 'VANTAGE® CLO',
     role: { id: 'Custom Shopify & E-Commerce Developer', en: 'Custom Shopify & E-Commerce Developer' },
     launch: 'Dec 2026',
     craft: {
       id: [
-        'Storefront Monokrom Brutalist Kustom',
-        'Laci Shopping Bag & Checkout Ala Shopify',
-        'Katalog Departemen & Filter Multi-Atribut',
-        'Lookbook Series.08 & Publikasi Cult.Journal'
+        'Storefront Streetwear & Outerwear Kustom',
+        'Hero Shoppable Hotspot Interaktif',
+        'Katalog Multi-Kategori & Filter Produk',
+        'Halaman Detail Produk & Pemilih Ukuran'
       ],
       en: [
-        'Custom Brutalist Monochrome Storefront',
-        'Shopify-Style Bag Drawer & Checkout Flow',
-        'Flagship Departments & Multi-Filter Catalog',
-        'Monolith Series.08 Lookbook & Cult.Journal'
+        'Custom Streetwear & Outerwear Storefront',
+        'Interactive Shoppable Hero Hotspots',
+        'Multi-Category Catalog & Product Filters',
+        'Product Detail & Interactive Size Selector'
       ]
     },
     accentColor: '#141413',
-    swatches: ['#141413', '#F5F5F4', '#737373'],
-    cover: '/e-commers2/1.png',
+    swatches: ['#141413', '#F5F5F4', '#2563EB'],
+    cover: '/neeew/1.png',
     liveUrl: null,
     frames: [
       {
-        type: 'image',
-        src: '/e-commers2/1.png',
+        type: 'video',
+        src: '/neeew/video_2026-12-14_05-26-41.mp4',
         label: {
-          id: '01 — Hero Storefront DÉVORA.ARCHIVE & Koleksi Drop 08',
-          en: '01 — DÉVORA.ARCHIVE Storefront Hero & Drop 08 Lineup'
+          id: '01 — Video Preview Storefront VANTAGE® CLO',
+          en: '01 — VANTAGE® CLO Storefront Video Preview'
         }
       },
       {
         type: 'image',
-        src: '/e-commers2/2.png',
+        src: '/neeew/1.png',
         label: {
-          id: '02 — Beranda Lengkap, Kampanye Armor & Selected Reading',
-          en: '02 — Full Storefront Home, Armor Campaign & Selected Reading'
+          id: '02 — Hero Storefront VANTAGE® CLO & Shoppable Hotspot Interaktif',
+          en: '02 — VANTAGE® CLO Storefront Hero & Interactive Shoppable Hotspots'
         }
       },
       {
         type: 'image',
-        src: '/e-commers2/3.png',
+        src: '/neeew/2.png',
         label: {
-          id: '03 — Detail Produk Apex Shroud Jacket & Siluet Pelengkap',
-          en: '03 — Apex Shroud Jacket Detail & Complementary Silhouettes'
+          id: '03 — Katalog Lengkap 12 Siluet & Filter Multi-Kategori',
+          en: '03 — Complete 12-Piece Catalog & Multi-Category Filters'
         }
       },
       {
         type: 'image',
-        src: '/e-commers2/4.png',
+        src: '/neeew/3.png',
         label: {
-          id: '04 — Laci Shopping Bag Slide-Over & Subtotal Real-Time',
-          en: '04 — Slide-Over Shopping Bag Drawer & Live Subtotal'
-        }
-      },
-      {
-        type: 'image',
-        src: '/e-commers2/5.png',
-        label: {
-          id: '05 — Simulasi Checkout Lengkap (Kartu, VA, QRIS & Promo)',
-          en: '05 — Shopify-Style Checkout Simulation (Card, VA, QRIS & Promo)'
-        }
-      },
-      {
-        type: 'image',
-        src: '/e-commers2/6.png',
-        label: {
-          id: '06 — Halaman Flagship Store & Indeks 4 Departemen',
-          en: '06 — Flagship Store & 4-Department Index'
-        }
-      },
-      {
-        type: 'image',
-        src: '/e-commers2/7.png',
-        label: {
-          id: '07 — Katalog Lengkap Products & Filter Multi-Kriteria',
-          en: '07 — Complete Products Catalogue & Multi-Criteria Filters'
-        }
-      },
-      {
-        type: 'image',
-        src: '/e-commers2/8.png',
-        label: {
-          id: '08 — Lookbook Koleksi Monolith Series.08',
-          en: '08 — Monolith Series.08 Collection Lookbook'
-        }
-      },
-      {
-        type: 'image',
-        src: '/e-commers2/9.png',
-        label: {
-          id: '09 — Publikasi Editorial Cult.Journal',
-          en: '09 — Cult.Journal Editorial Dispatches'
-        }
-      },
-      {
-        type: 'image',
-        src: '/e-commers2/10.png',
-        label: {
-          id: '10 — Manifesto Studio & Informasi Butik Jakarta',
-          en: '10 — Vision Manifesto & Jakarta Flagship Studio'
+          id: '04 — Detail Produk Boxy Full-Grain Leather Zip Jacket & Cart',
+          en: '04 — Boxy Full-Grain Leather Zip Jacket Detail & Add to Cart'
         }
       }
     ]
@@ -1775,6 +1727,124 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
         label: {
           id: '05 — Lookbook Interaktif Drag/Scroll Tipografi Raksasa',
           en: '05 — Kinetic Drag/Scroll Monumental Type Lookbook'
+        }
+      }
+    ]
+  },
+  {
+    id: 'devora-archive',
+    index: '17',
+    categoryId: 'shopify-commerce',
+    category: { id: 'Shopify Custom E-Commerce', en: 'Shopify Custom E-Commerce' },
+    title: 'DÉVORA.ARCHIVE',
+    shortDesc: {
+      id: 'Storefront brutalist monokrom kustom bergaya Shopify dengan katalog filter arsip, laci tas belanja, checkout multi-metode, dan Cult.Journal.',
+      en: 'Custom monochrome brutalist Shopify-style storefront featuring archive filters, slide-over shopping bag, multi-method checkout, and Cult.Journal.'
+    },
+    about: {
+      id: 'Platform e-commerce luxury technical outerwear & tailored monochrome untuk DÉVORA Studio (Drop 08). Mengusung grid brutalist Swiss kontras tinggi dengan etalase koleksi 8-item, halaman departemen butik, filter katalog multi-atribut, laci shopping bag live subtotal, simulasi checkout (Kartu, Virtual Account, QRIS & kode promo DEVORA10), lookbook Monolith Series.08, serta publikasi Cult.Journal.',
+      en: 'Luxury technical outerwear & monochrome tailoring storefront built for DÉVORA Studio (Drop 08). Features a high-contrast Swiss brutalist grid, 8-piece archive drop showcase, flagship departments, multi-attribute catalog filtering, live slide-over shopping bag drawer, Shopify-style checkout (Card, VA, QRIS & promo DEVORA10), Monolith Series.08 lookbook, and Cult.Journal.'
+    },
+    client: 'DÉVORA Studio',
+    role: { id: 'Custom Shopify & E-Commerce Developer', en: 'Custom Shopify & E-Commerce Developer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Storefront Monokrom Brutalist Kustom',
+        'Laci Shopping Bag & Checkout Ala Shopify',
+        'Katalog Departemen & Filter Multi-Atribut',
+        'Lookbook Series.08 & Publikasi Cult.Journal'
+      ],
+      en: [
+        'Custom Brutalist Monochrome Storefront',
+        'Shopify-Style Bag Drawer & Checkout Flow',
+        'Flagship Departments & Multi-Filter Catalog',
+        'Monolith Series.08 Lookbook & Cult.Journal'
+      ]
+    },
+    accentColor: '#141413',
+    swatches: ['#141413', '#F5F5F4', '#737373'],
+    cover: '/e-commers2/1.png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/e-commers2/1.png',
+        label: {
+          id: '01 — Hero Storefront DÉVORA.ARCHIVE & Koleksi Drop 08',
+          en: '01 — DÉVORA.ARCHIVE Storefront Hero & Drop 08 Lineup'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/2.png',
+        label: {
+          id: '02 — Beranda Lengkap, Kampanye Armor & Selected Reading',
+          en: '02 — Full Storefront Home, Armor Campaign & Selected Reading'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/3.png',
+        label: {
+          id: '03 — Detail Produk Apex Shroud Jacket & Siluet Pelengkap',
+          en: '03 — Apex Shroud Jacket Detail & Complementary Silhouettes'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/4.png',
+        label: {
+          id: '04 — Laci Shopping Bag Slide-Over & Subtotal Real-Time',
+          en: '04 — Slide-Over Shopping Bag Drawer & Live Subtotal'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/5.png',
+        label: {
+          id: '05 — Simulasi Checkout Lengkap (Kartu, VA, QRIS & Promo)',
+          en: '05 — Shopify-Style Checkout Simulation (Card, VA, QRIS & Promo)'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/6.png',
+        label: {
+          id: '06 — Halaman Flagship Store & Indeks 4 Departemen',
+          en: '06 — Flagship Store & 4-Department Index'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/7.png',
+        label: {
+          id: '07 — Katalog Lengkap Products & Filter Multi-Kriteria',
+          en: '07 — Complete Products Catalogue & Multi-Criteria Filters'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/8.png',
+        label: {
+          id: '08 — Lookbook Koleksi Monolith Series.08',
+          en: '08 — Monolith Series.08 Collection Lookbook'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/9.png',
+        label: {
+          id: '09 — Publikasi Editorial Cult.Journal',
+          en: '09 — Cult.Journal Editorial Dispatches'
+        }
+      },
+      {
+        type: 'image',
+        src: '/e-commers2/10.png',
+        label: {
+          id: '10 — Manifesto Studio & Informasi Butik Jakarta',
+          en: '10 — Vision Manifesto & Jakarta Flagship Studio'
         }
       }
     ]
