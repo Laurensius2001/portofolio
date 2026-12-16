@@ -505,6 +505,116 @@ export const EDITORIAL_PROJECTS: EditorialProject[] = [
     ]
   },
   {
+    id: 'pt-zefa',
+    index: '03',
+    categoryId: 'corporate-landing',
+    category: { id: 'Corporate & Landing Page', en: 'Corporate & Landing Page' },
+    title: 'PT ZEFA KOMODITI',
+    shortDesc: {
+      id: 'Website korporat & etalase ekspor komoditas berkelanjutan untuk PT Zefa Komoditi Nusantara dengan portofolio 5 komoditas unggulan dan alur permintaan penawaran.',
+      en: 'Corporate website & sustainable commodities export showcase for PT Zefa Komoditi Nusantara featuring a 5-commodity portfolio and quote request flow.'
+    },
+    about: {
+      id: 'Website profil perusahaan dan etalase ekspor B2B untuk PT Zefa Komoditi Nusantara. Menampilkan narasi produksi, penjualan, dan ekspor komoditas Indonesia (PKM, Greenbeans, Agarwood, Coconut Shell Charcoal, Briket), portofolio komoditas interaktif dengan pemesanan WhatsApp, halaman keberlanjutan, dukungan dwibahasa EN/ID, serta mode gelap & terang.',
+      en: 'B2B corporate profile and export showcase for PT Zefa Komoditi Nusantara. Highlights Indonesian commodity production, sales, and global export (PKM, Greenbeans, Agarwood, Coconut Shell Charcoal, Briquettes), interactive commodity portfolio with WhatsApp ordering, sustainability stewardship, EN/ID bilingual support, and dark/light theme.'
+    },
+    client: 'PT Zefa Komoditi Nusantara',
+    role: { id: 'Corporate Web & UI Developer', en: 'Corporate Web & UI Developer' },
+    launch: 'Dec 2026',
+    craft: {
+      id: [
+        'Website Korporat Ekspor B2B Kustom',
+        'Portofolio 5 Komoditas & Order WhatsApp',
+        'Halaman Keberlanjutan & Profil Perusahaan',
+        'Dukungan Dwibahasa EN/ID & Dark/Light Mode'
+      ],
+      en: [
+        'Custom B2B Export Corporate Website',
+        '5-Commodity Portfolio & WhatsApp Ordering',
+        'Sustainability & Company Profile Sections',
+        'EN/ID Bilingual Support & Dark/Light Mode'
+      ]
+    },
+    accentColor: '#D4AF37',
+    swatches: ['#0B0A08', '#D4AF37', '#F5F5F0'],
+    cover: '/ZEFA/1 (1).png',
+    liveUrl: null,
+    frames: [
+      {
+        type: 'image',
+        src: '/ZEFA/1 (1).png',
+        label: {
+          id: '01 — Hero PT Zefa Komoditi Nusantara & Keunggulan Ekspor Global',
+          en: '01 — PT Zefa Komoditi Nusantara Hero & Global Export Highlights'
+        }
+      },
+      {
+        type: 'image',
+        src: '/ZEFA/1 (2).png',
+        label: {
+          id: '02 — Portofolio 5 Komoditas Ekspor Indonesia & Order WhatsApp',
+          en: '02 — 5 Indonesian Commodities Portfolio & WhatsApp Order'
+        }
+      },
+      {
+        type: 'image',
+        src: '/ZEFA/1 (3).png',
+        label: {
+          id: '03 — Tentang Perusahaan: Production, Sales & Export',
+          en: '03 — About Us: Production, Sales & Export Operations'
+        }
+      },
+      {
+        type: 'image',
+        src: '/ZEFA/1 (4).png',
+        label: {
+          id: '04 — Bagian Sustainability: Stewardship That Begins at the Soil',
+          en: '04 — Sustainability Section: Stewardship That Begins at the Soil'
+        }
+      },
+      {
+        type: 'image',
+        src: '/ZEFA/1 (5).png',
+        label: {
+          id: '05 — Prinsip Keberlanjutan & Sumber Bahan Baku Bertanggung Jawab',
+          en: '05 — Sustainability Principles & Responsible Sourcing'
+        }
+      },
+      {
+        type: 'image',
+        src: '/ZEFA/1 (6).png',
+        label: {
+          id: '06 — Proses Ekspor & Kepatuhan Pengiriman Internasional',
+          en: '06 — Export Process & International Shipping Compliance'
+        }
+      },
+      {
+        type: 'image',
+        src: '/ZEFA/1 (7).png',
+        label: {
+          id: '07 — Formulir Permintaan Penawaran (Get Quote) & Kontak',
+          en: '07 — Get Quote Request Form & Contact Details'
+        }
+      },
+      {
+        type: 'image',
+        src: '/ZEFA/1 (8).png',
+        label: {
+          id: '08 — Tampilan Footer & Navigasi Cepat',
+          en: '08 — Footer & Quick Navigation'
+        }
+      },
+      {
+        type: 'image',
+        src: '/ZEFA/1 (9).png',
+        label: {
+          id: '09 — Tampilan Responsif & Mode Terang',
+          en: '09 — Responsive View & Light Mode'
+        }
+      }
+    ]
+  },
+  {
     id: 'roast-ritual',
     index: '03',
     categoryId: 'corporate-landing',
